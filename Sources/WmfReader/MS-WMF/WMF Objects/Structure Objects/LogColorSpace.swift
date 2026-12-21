@@ -81,11 +81,11 @@ public struct LogColorSpace {
         /// z = Z/(X+Y+Z)
         let filenameBytes = try dataStream.readBytes(count: 260)
         let filenameLength = filenameBytes.firstIndex(of: 0) ?? filenameBytes.count
-        var filenameStream = DataStream(filenameBytes)
-        guard let filename = try filenameStream.readString(count: filenameLength, encoding: .ascii) else {
+        let filename = filenameBytes.prefix(filenameLength)
+        guard filename.allSatisfy({ $0 < 0x80 }) else {
             throw WmfReadError.corrupted
         }
-        self.filename = filename
+        self.filename = String(decoding: filename, as: UTF8.self)
         
         guard dataStream.position - startPosition == self.size else {
             throw WmfReadError.corrupted

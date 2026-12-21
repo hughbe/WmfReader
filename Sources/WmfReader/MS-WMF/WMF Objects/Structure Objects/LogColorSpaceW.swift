@@ -82,8 +82,12 @@ public struct LogColorSpaceW {
             }
             filenameLength += 2
         }
-        var filenameStream = DataStream(filenameBytes)
-        guard let filename = try filenameStream.readString(count: filenameLength, encoding: .utf16LittleEndian) else {
+        let codeUnits = stride(from: 0, to: filenameLength, by: 2).map {
+            UInt16(filenameBytes[$0]) | (UInt16(filenameBytes[$0 + 1]) << 8)
+        }
+        let filename = String(decoding: codeUnits, as: UTF16.self)
+        // Decoding replaces unpaired surrogates, so compare with the original code units.
+        guard filename.utf16.elementsEqual(codeUnits) else {
             throw WmfReadError.corrupted
         }
         self.filename = filename

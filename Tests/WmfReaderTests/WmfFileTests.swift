@@ -31,10 +31,10 @@ final class WmfFileTests: XCTestCase {
         XCTAssertEqual("A", try LogColorSpace(dataStream: &asciiStream).filename)
 
         header.replaceSubrange(8..<12, with: [0x4C, 0x02, 0x00, 0x00])
-        var unicodeName: [UInt8] = [0x41, 0x00, 0x00, 0x00, 0x00, 0xD8]
-        unicodeName += Array(repeating: 0, count: 514)
+        var unicodeName: [UInt8] = [0x41, 0x00, 0x3D, 0xD8, 0x00, 0xDE, 0xFD, 0xFF, 0x00, 0x00, 0x00, 0xD8]
+        unicodeName += Array(repeating: 0, count: 508)
         var unicodeStream = DataStream(header + unicodeName)
-        XCTAssertEqual("A", try LogColorSpaceW(dataStream: &unicodeStream).filename)
+        XCTAssertEqual("A\u{1F600}\u{FFFD}", try LogColorSpaceW(dataStream: &unicodeStream).filename)
     }
 
     func testInvalidColorSpaceFilenameThrows() throws {
@@ -51,6 +51,10 @@ final class WmfFileTests: XCTestCase {
         var name: [UInt8] = [0x00, 0xD8, 0x00, 0x00]
         name += Array(repeating: 0, count: 516)
         var stream = DataStream(header + name)
+        XCTAssertThrowsError(try LogColorSpaceW(dataStream: &stream))
+
+        name[1] = 0xDC
+        stream = DataStream(header + name)
         XCTAssertThrowsError(try LogColorSpaceW(dataStream: &stream))
     }
 
