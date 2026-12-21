@@ -160,8 +160,4 @@ final class DumpFileTests: XCTestCase {
             }
         }
     }
-
-    static var allTests = [
-        ("testDumpWmf", testDumpWmf),
-    ]
 }

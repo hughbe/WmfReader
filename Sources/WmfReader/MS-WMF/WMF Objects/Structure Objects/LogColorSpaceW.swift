@@ -74,7 +74,23 @@ public struct LogColorSpaceW {
         /// Filename (520 bytes): An optional, null-terminated Unicode UTF16-LE character string, which specifies the name of a file
         /// that contains a color profile. If a file name is specified, and the ColorSpaceType field is set to LCS_CALIBRATED_RGB,
         /// the other fields of this structure SHOULD be ignored.
-        self.filename = try dataStream.readString(count: 520, encoding: .utf16LittleEndian)!.trimmingCharacters(in: ["\0"])
+        let filenameBytes = try dataStream.readBytes(count: 520)
+        var filenameLength = 0
+        while filenameLength < filenameBytes.count {
+            if filenameBytes[filenameLength] == 0 && filenameBytes[filenameLength + 1] == 0 {
+                break
+            }
+            filenameLength += 2
+        }
+        let codeUnits = stride(from: 0, to: filenameLength, by: 2).map {
+            UInt16(filenameBytes[$0]) | (UInt16(filenameBytes[$0 + 1]) << 8)
+        }
+        let filename = String(decoding: codeUnits, as: UTF16.self)
+        // Decoding replaces unpaired surrogates, so compare with the original code units.
+        guard filename.utf16.elementsEqual(codeUnits) else {
+            throw WmfReadError.corrupted
+        }
+        self.filename = filename
         
         guard dataStream.position - startPosition == self.size else {
             throw WmfReadError.corrupted
