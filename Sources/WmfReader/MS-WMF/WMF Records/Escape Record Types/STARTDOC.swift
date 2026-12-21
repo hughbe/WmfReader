@@ -52,7 +52,10 @@ public struct STARTDOC {
         }
         
         /// DocName (variable): A string of ByteCount 8-bit characters that contains the name of the document.
-        self.docName = try dataStream.readString(count: Int(self.byteCount), encoding: .ascii)!
+        guard let docName = try dataStream.readString(count: Int(self.byteCount), encoding: .ascii) else {
+            throw WmfReadError.corrupted
+        }
+        self.docName = docName
         
         guard (dataStream.position - startPosition) / 2 == self.recordSize else {
             throw WmfReadError.corrupted
