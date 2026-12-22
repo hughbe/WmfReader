@@ -16,7 +16,7 @@ import Foundation
 ///  A JPEG image [JFIF].<50>
 ///  A PNG image [W3C-PNG].<51>
 /// See section 2.3.1 for the specification of additional bitmap records.
-public struct META_SETDIBTODEV {
+public struct META_SETDIBTODEV: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let colorUsage: ColorUsage
@@ -78,10 +78,9 @@ public struct META_SETDIBTODEV {
         self.xDest = try dataStream.read(endianess: .littleEndian)
         
         /// DIB (variable): A variable-sized DeviceIndependentBitmap Object (section 2.2.2.9) that is the source of the color data.
-        self.dib = try DeviceIndependentBitmap(dataStream: &dataStream)
+        self.dib = try DeviceIndependentBitmap(dataStream: &dataStream, colorUsage: self.colorUsage)
 
-        guard (dataStream.position - startPosition) / 2 == self.recordSize else {
-            throw WmfReadError.corrupted
-        }
+        // Some writers pad the bitmap, so ignore anything after it.
+        _ = try dataStream.readRestOfRecord(startPosition: startPosition, recordSize: self.recordSize)
     }
 }

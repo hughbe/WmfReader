@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.6.17 GETDEVICEUNITS Record
 /// The GETDEVICEUNITS Record gets the current device units.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct GETDEVICEUNITS {
+public struct GETDEVICEUNITS: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

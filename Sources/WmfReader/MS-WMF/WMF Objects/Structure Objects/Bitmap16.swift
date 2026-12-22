@@ -9,7 +9,7 @@ import DataStream
 
 /// [MS-WMF] 2.2.2.1 Bitmap16 Object
 /// The Bitmap16 Object specifies information about the dimensions and color format of a bitmap.
-public struct Bitmap16 {
+public struct Bitmap16: Hashable, Sendable {
     public let type: Int16
     public let width: Int16
     public let height: Int16
@@ -19,8 +19,6 @@ public struct Bitmap16 {
     public let bits: [UInt8]
     
     public init(dataStream: inout DataStream) throws {
-        let startPosition = dataStream.position
-        
         /// Type (2 bytes): A 16-bit signed integer that defines the bitmap type.
         self.type = try dataStream.read(endianess: .littleEndian)
         
@@ -42,20 +40,9 @@ public struct Bitmap16 {
         /// BitsPixel (1 byte): An 8-bit unsigned integer that defines the number of adjacent color bits on each plane.
         self.bitsPixel = try dataStream.read()
 
-        // Four byte-align
-        let excessBytes = (dataStream.position - startPosition) % 4
-        if excessBytes > 0 {
-            let remainingCount = 4 - excessBytes
-            guard dataStream.position + remainingCount <= dataStream.count else {
-                throw WmfReadError.corrupted
-            }
-            
-            dataStream.position += remainingCount
-        }
-        
         /// Bits (variable): A variable length array of bytes that defines the bitmap pixel data. The length of this field in bytes can be computed
         /// as follows. (((Width * BitsPixel + 15) >> 4) << 1) * Height
         let count = (((Int(self.width) * Int(self.bitsPixel) + 15) >> 4) << 1) * Int(self.height)
-        self.bits = try dataStream.readBytes(count: count)
+        self.bits = try dataStream.readCheckedBytes(count: count)
     }
 }

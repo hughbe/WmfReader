@@ -9,7 +9,7 @@ import DataStream
 
 /// [MS-WMF] 2.2.2.17 PolyPolygon Object
 /// The PolyPolygon Object defines a series of closed polygons.
-public struct PolyPolygon {
+public struct PolyPolygon: Hashable, Sendable {
     public let numberOfPolygons: UInt16
     public let aPointsPerPolygon: [UInt16]
     public let aPoints: [PointS]
@@ -17,36 +17,30 @@ public struct PolyPolygon {
     public init(dataStream: inout DataStream, recordSize: UInt32) throws {
         /// NumberOfPolygons (2 bytes): A 16-bit unsigned integer that defines the number of polygons in the object.
         self.numberOfPolygons = try dataStream.read(endianess: .littleEndian)
-        guard recordSize >= 4 + self.numberOfPolygons else {
+        guard recordSize >= 4 + UInt32(self.numberOfPolygons) else {
             throw WmfReadError.corrupted
         }
         
         /// aPointsPerPolygon (variable): A NumberOfPolygons array of 16-bit unsigned integers that define the number of points for each
         /// polygon in the object.
-        var numberOfPolygonPoints = 0
+        var numberOfPolygonPoints: Int64 = 0
         var aPointsPerPolygon: [UInt16] = []
-        aPointsPerPolygon.reserveCapacity(Int(self.numberOfPolygons))
+        aPointsPerPolygon.reserveCapacity(min(Int(self.numberOfPolygons), dataStream.remainingCount / 2))
         for _ in 0..<self.numberOfPolygons {
             let value: UInt16 = try dataStream.read(endianess: .littleEndian)
             aPointsPerPolygon.append(value)
-            numberOfPolygonPoints += Int(value)
+            numberOfPolygonPoints += Int64(value)
         }
         
         self.aPointsPerPolygon = aPointsPerPolygon
         
-        guard recordSize == 4 + UInt32(self.numberOfPolygons) + 2 * UInt32(numberOfPolygonPoints) else {
+        guard Int64(recordSize) == 4 + Int64(self.numberOfPolygons) + 2 * Int64(numberOfPolygonPoints) else {
             throw WmfReadError.corrupted
         }
         
         /// aPoints (variable): An array of PointS values that define the coordinates of
         /// the polygons. The length of the array is equal to the sum of all 16-bit integers in the
         /// aPointsPerPolygon array.
-        var aPoints: [PointS] = []
-        aPoints.reserveCapacity(numberOfPolygonPoints)
-        for _ in 0..<numberOfPolygonPoints {
-            aPoints.append(try PointS(dataStream: &dataStream))
-        }
-        
-        self.aPoints = aPoints       
+        self.aPoints = try dataStream.readPoints(count: Int(numberOfPolygonPoints))
     }
 }

@@ -9,7 +9,7 @@ import DataStream
 
 /// [MS-WMF] 2.3.5.26 META_SETTEXTCOLOR Record
 /// The META_SETTEXTCOLOR Record defines the text foreground color in the playback device context.
-public struct META_SETTEXTCOLOR {
+public struct META_SETTEXTCOLOR: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let colorRef: ColorRef

@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.2.2.4 BitmapV4Header Object
 /// The BitmapV4Header Object contains information about the dimensions and color format of a device-independent bitmap (DIB). It is
 /// an extension of the BitmapInfoHeader Object (section 2.2.2.3).<46>
-public struct BitmapV4Header {
+public struct BitmapV4Header: Hashable, Sendable {
     public let bitmapInfoHeader: BitmapInfoHeader
     public let redMask: UInt32
     public let greenMask: UInt32

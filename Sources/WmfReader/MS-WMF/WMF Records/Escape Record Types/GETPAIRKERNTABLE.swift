@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.6.20 GETPAIRKERNTABLE Record
 /// The GETPAIRKERNTABLE Record gets the font kern table.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct GETPAIRKERNTABLE {
+public struct GETPAIRKERNTABLE: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

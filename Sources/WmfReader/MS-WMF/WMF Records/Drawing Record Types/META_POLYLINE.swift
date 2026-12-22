@@ -9,7 +9,7 @@ import DataStream
 
 /// [MS-WMF] 2.3.3.14 META_POLYLINE Record
 /// The META_POLYLINE Record draws a series of line segments by connecting the points in the specified array.
-public struct META_POLYLINE {
+public struct META_POLYLINE: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let numberOfPoints: UInt16
@@ -34,18 +34,12 @@ public struct META_POLYLINE {
         
         /// NumberOfPoints (2 bytes): A 16-bit signed integer that defines the number of points in the array.
         self.numberOfPoints = try dataStream.read(endianess: .littleEndian)
-        guard self.recordSize == 4 + 2 * self.numberOfPoints else {
+        guard self.recordSize == 4 + 2 * UInt32(self.numberOfPoints) else {
             throw WmfReadError.corrupted
         }
         
         /// aPoints (variable): A NumberOfPoints array of 32-bit PointS Objects (section 2.2.2.16), in logical units.
-        var aPoints: [PointS] = []
-        aPoints.reserveCapacity(Int(self.numberOfPoints))
-        for _ in 0..<self.numberOfPoints {
-            aPoints.append(try PointS(dataStream: &dataStream))
-        }
-        
-        self.aPoints = aPoints
+        self.aPoints = try dataStream.readPoints(count: Int(self.numberOfPoints))
         
         guard (dataStream.position - startPosition) / 2 == self.recordSize else {
             throw WmfReadError.corrupted

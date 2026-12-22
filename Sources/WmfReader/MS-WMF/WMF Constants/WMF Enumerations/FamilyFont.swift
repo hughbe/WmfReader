@@ -19,7 +19,7 @@
 /// } FamilyFont;
 /// In a Font Object (section 2.2.1.2), when a FamilyFont value is packed into a byte with a PitchFont Enumeration (section 2.1.1.24) value, the
 /// result is a PitchAndFamily Object (section 2.2.2.14).
-public enum FamilyFont: UInt8, DataStreamCreatable {
+public enum FamilyFont: UInt8, DataStreamCreatable, Sendable {
     /// FF_DONTCARE: The default font is specified, which is implementation-dependent.
     case dontCare = 0x00
     

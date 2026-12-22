@@ -11,7 +11,7 @@ import DataStream
 /// The META_SETLAYOUT Record defines the layout orientation in the playback device context.<59> The layout orientation determines
 /// the direction in which text and graphics are drawn
 /// See section 2.3.5 for the specification of other State Record Types.
-public struct META_SETLAYOUT {
+public struct META_SETLAYOUT: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let layout: Layout

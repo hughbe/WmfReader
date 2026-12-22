@@ -17,7 +17,7 @@ import Foundation
 /// The subsections that follow specify the packet structures of the two forms of META_DIBSTRETCHBLT.
 /// The expansion or contraction is performed according to the stretching mode currently set in the playback device context, which MUST be a
 /// value from the StretchMode Enumeration (section 2.1.1.30).
-public struct META_DIBSTRETCHBLT {
+public struct META_DIBSTRETCHBLT: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let rasterOperation: UInt32
@@ -100,8 +100,7 @@ public struct META_DIBSTRETCHBLT {
         /// Fields not specified in this section are specified in the META_DIBSTRETCHBLT Record section.
         /// DIB (variable): A variable-sized DeviceIndependentBitmap Object (section 2.2.2.9) that is the source of the color data.
         if !noDib {
-            let remainingCount = (Int(self.recordSize) - (dataStream.position - startPosition) / 2) * 2
-            self.dib = try dataStream.readBytes(count: remainingCount)
+            self.dib = try dataStream.readRestOfRecord(startPosition: startPosition, recordSize: self.recordSize)
         } else {
             self.dib = nil
         }

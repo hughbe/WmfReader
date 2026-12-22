@@ -11,7 +11,7 @@ import DataStream
 /// The META_SETTEXTCHAREXTRA Record defines inter-character spacing for text justification in the playback device context. Spacing
 /// is added to the white space between each character, including break characters, when a line of justified text is output.
 /// See section 2.3.5 for the specification of other State Record Types.
-public struct META_SETTEXTCHAREXTRA {
+public struct META_SETTEXTCHAREXTRA: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let charExtra: UInt16

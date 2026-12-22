@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.6.39 SETCOPYCOUNT Record
 /// The SETCOPYCOUNT Record sets the number of copies.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct SETCOPYCOUNT {
+public struct SETCOPYCOUNT: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

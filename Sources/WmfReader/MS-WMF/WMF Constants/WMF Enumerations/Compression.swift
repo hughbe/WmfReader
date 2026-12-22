@@ -21,7 +21,7 @@
 /// } Compression;
 /// Note A bottom-up bitmap can be compressed, but a top-down bitmap cannot.
 /// See section 3.1.6 for more information on RLE compression.
-public enum Compression: UInt16, DataStreamCreatable {
+public enum Compression: UInt16, DataStreamCreatable, Sendable {
     /// BI_RGB: The bitmap is in uncompressed red green blue (RGB) format that is not compressed and does not use color masks.
     case rgb = 0x0000
     

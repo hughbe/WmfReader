@@ -11,7 +11,7 @@ import DataStream
 /// The OPENCHANNEL RECORD notifies the printer driver that a new print job is starting. This is the same function as a
 /// STARTDOC Record (section 2.3.6.44) specified with a NULL document and output file name, data in raw mode, and a type of zero.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct OPENCHANNEL {
+public struct OPENCHANNEL: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

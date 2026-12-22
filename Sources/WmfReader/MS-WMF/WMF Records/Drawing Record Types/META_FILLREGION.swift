@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.3.6 META_FILLREGION Record
 /// The META_FILLREGION Record fills a region using a specified brush.
 /// See section 2.3.3 for the specification of other Drawing Records.
-public struct META_FILLREGION {
+public struct META_FILLREGION: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let region: UInt16

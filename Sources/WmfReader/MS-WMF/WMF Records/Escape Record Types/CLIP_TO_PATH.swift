@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.6.6 CLIP_TO_PATH Record
 /// The CLIP_TO_PATH Record applies a function to the current PostScript clipping path.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct CLIP_TO_PATH {
+public struct CLIP_TO_PATH: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

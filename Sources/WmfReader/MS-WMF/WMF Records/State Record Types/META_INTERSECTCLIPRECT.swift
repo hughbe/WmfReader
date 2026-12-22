@@ -11,7 +11,7 @@ import DataStream
 /// The META_INTERSECTCLIPRECT Record sets the clipping region in the playback device context to the intersection of the existing clipping
 /// region and the specified rectangle.
 /// See section 2.3.5 for the specification of other State Record Types.
-public struct META_INTERSECTCLIPRECT {
+public struct META_INTERSECTCLIPRECT: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let bottom: Int16

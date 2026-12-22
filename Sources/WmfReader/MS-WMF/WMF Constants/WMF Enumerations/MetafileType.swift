@@ -12,7 +12,7 @@
 ///  MEMORYMETAFILE = 0x0001,
 ///  DISKMETAFILE = 0x0002
 /// } MetafileType;
-public enum MetafileType: UInt16, DataStreamCreatable {
+public enum MetafileType: UInt16, DataStreamCreatable, Sendable {
     /// MEMORYMETAFILE: Metafile is stored in memory.
     case memory = 0x0001
     

@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.6.14 EPSPRINTING Record
 /// The EPSPRINTING Record indicates the start or end of Encapsulated PostScript (EPS) printing.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct EPSPRINTING {
+public struct EPSPRINTING: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

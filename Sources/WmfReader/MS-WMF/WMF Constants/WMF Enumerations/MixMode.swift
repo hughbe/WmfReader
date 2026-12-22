@@ -13,7 +13,7 @@
 ///  TRANSPARENT = 0x0001,
 ///  OPAQUE = 0x0002
 /// } MixMode;
-public enum MixMode: UInt16, DataStreamCreatable {
+public enum MixMode: UInt16, DataStreamCreatable, Sendable {
     /// TRANSPARENT: The background remains untouched.
     case transparent = 0x0001
     

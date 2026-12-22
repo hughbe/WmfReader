@@ -9,7 +9,7 @@ import DataStream
 
 /// [MS-WMF] 2.2.1.5 Region Object
 /// The Region Object defines a potentially non-rectilinear shape defined by an array of scanlines
-public struct Region {
+public struct Region: Hashable, Sendable {
     public let nextInChain: UInt16
     public let objectType: UInt16
     public let objectCount: UInt32
@@ -45,8 +45,12 @@ public struct Region {
         self.boundingRectangle = try Rect(dataStream: &dataStream)
         
         /// aScans (variable): An array of Scan Objects (section 2.2.2.21) that define the scanlines in the region.
+        guard self.scanCount >= 0 else {
+            throw WmfReadError.corrupted
+        }
+        
         var aScans: [Scan] = []
-        aScans.reserveCapacity(Int(self.scanCount))
+        aScans.reserveCapacity(min(Int(self.scanCount), dataStream.remainingCount / 8))
         for _ in 0..<self.scanCount {
             aScans.append(try Scan(dataStream: &dataStream))
         }

@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.5.5 META_OFFSETCLIPRGN Record
 /// The META_OFFSETCLIPRGN Record moves the clipping region in the playback device context by the specified offsets.
 /// See section 2.3.5 for the specification of other State Record Types.
-public struct META_OFFSETCLIPRGN {
+public struct META_OFFSETCLIPRGN: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let yOffset: Int16

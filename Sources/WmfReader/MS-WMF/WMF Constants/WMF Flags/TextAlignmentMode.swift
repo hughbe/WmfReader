@@ -19,7 +19,7 @@
 /// the position MUST NOT be updated.
 /// This is the reason for defining three different zero values in the enumeration; they represent the default states of the three components of
 /// text alignment.
-public struct TextAlignmentMode: OptionSet, DataStreamCreatable {
+public struct TextAlignmentMode: OptionSet, DataStreamCreatable, Hashable, Sendable {
     public let rawValue: UInt16
     
     public init(rawValue: UInt16) {

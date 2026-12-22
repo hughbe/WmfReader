@@ -9,7 +9,7 @@ import DataStream
 
 /// [MS-WMF] 2.2.1.2 Font Object
 /// The Font object specifies the attributes of a logical font.
-public struct Font {
+public struct Font: Hashable, Sendable {
     public let height: Int16
     public let width: Int16
     public let escapement: Int16

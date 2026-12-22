@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.3.19 META_SETPIXEL Record
 /// The META_SETPIXEL Record sets the pixel at the specified coordinates to the specified color.
 /// See section 2.3.3 for the specification of other Drawing Records.
-public struct META_SETPIXEL {
+public struct META_SETPIXEL: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let colorRef: ColorRef

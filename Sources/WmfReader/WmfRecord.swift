@@ -7,7 +7,7 @@
 
 import DataStream
 
-public enum WmfRecord {
+public enum WmfRecord: Hashable, Sendable {
     case eof(_: META_EOF)
     case saveDC(_: META_SAVEDC)
     case realizePalette(_: META_REALIZEPALETTE)
@@ -80,17 +80,26 @@ public enum WmfRecord {
     case stretchDib(_: META_STRETCHDIB)
     
     public init(dataStream: inout DataStream) throws {
-        let remainingCount = dataStream.remainingCount
-        let position = dataStream.position
-
-        let recordSize: UInt32 = try dataStream.read(endianess: .littleEndian)
-        guard recordSize >= 0 &&
-                recordSize < UInt32.max / 2 &&
-                recordSize * 2 <= remainingCount else {
+        /// RecordSize (4 bytes) is in 16-bit words and includes the 3 words of RecordSize and RecordFunction.
+        let recordSize: UInt32 = try dataStream.peek(endianess: .littleEndian)
+        guard recordSize >= 3 && Int64(recordSize) * 2 <= Int64(dataStream.remainingCount) else {
             throw WmfReadError.corrupted
         }
         
-        let recordFunction = try RecordType(dataStream: &dataStream)
+        // Read the record from a stream that holds nothing else, so that a damaged record can't read into the next one.
+        let size = Int(recordSize) * 2
+        var record = DataStream(slicing: dataStream, startIndex: dataStream.position, count: size)
+        try self.init(record: &record)
+        dataStream.position += size
+    }
+    
+    private init(record dataStream: inout DataStream) throws {
+        let position = dataStream.position
+        dataStream.position += 4
+        guard let recordFunction = RecordType(recordFunction: try dataStream.read(endianess: .littleEndian)) else {
+            throw WmfReadError.corrupted
+        }
+        
         dataStream.position = position
         
         switch recordFunction {

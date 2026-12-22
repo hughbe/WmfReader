@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.5.20 META_SETPOLYFILLMODE Record
 /// The META_SETPOLYFILLMODE Record sets polygon fill mode in the playback device context for graphics operations that fill polygons.
 /// See section 2.3.5 for the specification of other State Record Types.
-public struct META_SETPOLYFILLMODE {
+public struct META_SETPOLYFILLMODE: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let polyFillMode: PolyFillMode

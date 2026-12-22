@@ -13,7 +13,7 @@
 ///  CLIP_RESTORE = 0x0001,
 ///  CLIP_INCLUSIVE = 0x0002
 /// } PostScriptClipping;
-public enum PostScriptClipping: UInt16, DataStreamCreatable {
+public enum PostScriptClipping: UInt16, DataStreamCreatable, Sendable {
     /// CLIP_SAVE: Saves the current PostScript clipping path.
     case save = 0x0000
     

@@ -9,7 +9,7 @@ import DataStream
 
 /// [MS-WMF] 2.2.2.13 PaletteEntry Object
 /// The PaletteEntry Object defines the color and usage of an entry in a palette
-public struct PaletteEntry {
+public struct PaletteEntry: Hashable, Sendable {
     public let red: UInt8
     public let green: UInt8
     public let blue: UInt8

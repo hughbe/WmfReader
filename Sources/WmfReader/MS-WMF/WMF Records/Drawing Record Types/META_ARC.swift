@@ -9,7 +9,7 @@ import DataStream
 
 /// [MS-WMF] 2.3.3.1 META_ARC Record
 /// The META_ARC Record draws an elliptical arc.
-public struct META_ARC {
+public struct META_ARC: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let yEndArc: Int16

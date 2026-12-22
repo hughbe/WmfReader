@@ -9,11 +9,11 @@ import DataStream
 
 /// [MS-WMF] 2.2.2.21 Scan Object
 /// The Scan Object specifies a collection of scanlines
-public struct Scan {
+public struct Scan: Hashable, Sendable {
     public let count: UInt16
     public let top: UInt16
     public let bottom: UInt16
-    public let scanLines: [(left: UInt16, right: UInt16)]
+    public let scanLines: [ScanLine]
     public let count2: UInt16
     
     public init(dataStream: inout DataStream) throws {
@@ -31,9 +31,14 @@ public struct Scan {
         self.bottom = try dataStream.read(endianess: .littleEndian)
         
         /// ScanLines (variable): An array of scanlines, each specified by left and right horizontal (x-axis) coordinates of its endpoints.
-        var scanLines: [(left: UInt16, right: UInt16)] = []
-        scanLines.reserveCapacity(Int(self.count))
-        for _ in 0..<self.count {
+        let scanLineCount = Int(self.count) / 2
+        guard scanLineCount <= dataStream.remainingCount / 4 else {
+            throw WmfReadError.corrupted
+        }
+        
+        var scanLines: [ScanLine] = []
+        scanLines.reserveCapacity(scanLineCount)
+        for _ in 0..<scanLineCount {
             /// Left (2 bytes): A 16-bit unsigned integer that defines the horizontal (x-axis) coordinate, in logical units, of the left endpoint
             /// of the scanline.
             let left: UInt16 = try dataStream.read(endianess: .littleEndian)
@@ -42,7 +47,7 @@ public struct Scan {
             /// endpoint of the scanline.
             let right: UInt16 = try dataStream.read(endianess: .littleEndian)
             
-            scanLines.append((left, right))
+            scanLines.append(ScanLine(left: left, right: right))
         }
         
         self.scanLines = scanLines
@@ -50,5 +55,16 @@ public struct Scan {
         /// Count2 (2 bytes): A 16-bit unsigned integer that MUST be the same as the value of the Count field; it is present to allow
         /// upward travel in the structure.
         self.count2 = try dataStream.read(endianess: .littleEndian)
+    }
+    
+    /// The left and right endpoints of one scanline.
+    public struct ScanLine: Hashable, Sendable {
+        public let left: UInt16
+        public let right: UInt16
+        
+        public init(left: UInt16, right: UInt16) {
+            self.left = left
+            self.right = right
+        }
     }
 }

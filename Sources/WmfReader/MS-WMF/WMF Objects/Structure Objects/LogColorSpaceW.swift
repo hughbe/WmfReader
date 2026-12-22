@@ -11,7 +11,7 @@ import DataStream
 /// The LogColorSpaceW Object specifies a logical color space, which can be defined by a color profile file with a name consisting
 /// of Unicode 16-bit characters.
 ///See the LogColorSpace Object (section 2.2.2.11) for additional details concerning the interpretation of field values of this object.
-public struct LogColorSpaceW {
+public struct LogColorSpaceW: Hashable, Sendable {
     public let signature: UInt32
     public let version: UInt32
     public let size: UInt32

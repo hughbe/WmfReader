@@ -11,7 +11,7 @@ import DataStream
 /// The META_EXCLUDECLIPRECT Record sets the clipping region in the playback device context to the existing clipping region
 /// minus the specified rectangle.
 /// See section 2.3.5 for the specification of other State Record Types.
-public struct META_EXCLUDECLIPRECT {
+public struct META_EXCLUDECLIPRECT: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let bottom: Int16

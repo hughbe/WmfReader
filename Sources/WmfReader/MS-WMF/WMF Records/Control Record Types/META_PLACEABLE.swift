@@ -13,7 +13,7 @@ import DataStream
 /// different output devices.
 /// The META_PLACEABLE MUST be the first record of the metafile, located immediately before the META_HEADER Record (section 2.3.2.2).
 /// See section 2.3.2 for the specification of similar records.
-public struct META_PLACEABLE {
+public struct META_PLACEABLE: Hashable, Sendable {
     public let key: UInt32
     public let hWmf: UInt16
     public let boundingBox: Rect

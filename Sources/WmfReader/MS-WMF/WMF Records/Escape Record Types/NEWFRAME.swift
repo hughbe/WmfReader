@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.6.27 NEWFRAME Record
 /// The NEWFRAME Record informs the printer that the application has finished writing to a page
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct NEWFRAME {
+public struct NEWFRAME: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

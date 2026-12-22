@@ -9,7 +9,7 @@ import DataStream
 
 /// [MS-WMF] 2.2.1.4 Pen Object
 /// The Pen Object specifies the style, width, and color of a pen.
-public struct Pen {
+public struct Pen: Hashable, Sendable {
     public let penStyle: PenStyle
     public let width: PointS
     public let colorRef: ColorRef

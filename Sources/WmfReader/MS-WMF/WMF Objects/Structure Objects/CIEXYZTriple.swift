@@ -9,7 +9,7 @@ import DataStream
 
 /// [MS-WMF] 2.2.2.7 CIEXYZTriple Object
 /// The CIEXYZTriple Object defines information about the CIEXYZTriple color object.
-public struct CIEXYZTriple {
+public struct CIEXYZTriple: Hashable, Sendable {
     public let ciexyzRed: CIEXYZ
     public let ciexyzGreen: CIEXYZ
     public let ciexyzBlue: CIEXYZ

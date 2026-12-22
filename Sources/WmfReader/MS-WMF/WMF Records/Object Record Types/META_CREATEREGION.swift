@@ -9,7 +9,7 @@ import DataStream
 
 /// [MS-WMF] 2.3.4.6 META_CREATEREGION Record
 /// The META_CREATEREGION Record creates a Region Object (section 2.2.1.5).
-public struct META_CREATEREGION {
+public struct META_CREATEREGION: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let region: Region

@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.2.1 META_EOF Record
 /// The META_EOF Record indicates the end of the WMF metafile.
 /// See section 2.3.2 for the specification of similar records.
-public struct META_EOF {
+public struct META_EOF: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     

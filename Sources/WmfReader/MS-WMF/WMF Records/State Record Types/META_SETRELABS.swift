@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.5.21 META_SETRELABS Record
 /// The META_SETRELABS Record is reserved and not supported.
 /// See section 2.3.5 for the specification of other State Record Types.
-public struct META_SETRELABS {
+public struct META_SETRELABS: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let reserved: UInt16

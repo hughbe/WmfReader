@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.6.13 ENDDOC Record
 /// The ENDDOC Record notifies the printer driver that the current print job is ending.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct ENDDOC {
+public struct ENDDOC: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

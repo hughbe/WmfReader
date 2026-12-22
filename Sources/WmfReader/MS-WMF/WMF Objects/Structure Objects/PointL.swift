@@ -9,7 +9,7 @@ import DataStream
 
 /// [MS-WMF] 2.2.2.15 PointL Object
 /// The PointL Object defines the coordinates of a point
-public struct PointL {
+public struct PointL: Hashable, Sendable {
     public let x: Int32
     public let y: Int32
     

@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.6.30 POSTSCRIPT_DATA Record
 /// The POSTSCRIPT_DATA Record sends arbitrary PostScript data to the printer driver.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct POSTSCRIPT_DATA {
+public struct POSTSCRIPT_DATA: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes
@@ -43,12 +43,12 @@ public struct POSTSCRIPT_DATA {
         
         /// ByteCount (2 bytes): A 16-bit unsigned integer that specifies the size, in bytes, of the Data field.
         self.byteCount = try dataStream.read(endianess: .littleEndian)
-        guard self.recordSize == 5 + self.byteCount / 2 else {
+        guard self.recordSize == 5 + self.byteCount.wordCount else {
             throw WmfReadError.corrupted
         }
         
         /// Data (variable): An array of bytes of size ByteCount.
-        self.data = try dataStream.readBytes(count: Int(self.byteCount))
+        self.data = try dataStream.readPaddedBytes(count: Int(self.byteCount))
         
         guard (dataStream.position - startPosition) / 2 == self.recordSize else {
             throw WmfReadError.corrupted

@@ -11,7 +11,7 @@ import DataStream
 /// The META_ANIMATEPALETTE Record redefines entries in the logical palette that is defined in the playback device context with the
 /// specified Palette Object (section 2.2.1.3).
 /// See section 2.3.5 for the specification of other State Record Types.
-public struct META_ANIMATEPALETTE {
+public struct META_ANIMATEPALETTE: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let palette: Palette

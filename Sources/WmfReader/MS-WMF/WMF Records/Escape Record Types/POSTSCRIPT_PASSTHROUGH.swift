@@ -11,7 +11,7 @@ import DataStream
 /// The POSTSCRIPT_PASSTHROUGH Record sends arbitrary data directly to the driver. The driver is expected to only process this
 /// data when in PostScript mode. For more information, see the POSTSCRIPT_IDENTIFY (section 2.3.6.31) escape record.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct POSTSCRIPT_PASSTHROUGH {
+public struct POSTSCRIPT_PASSTHROUGH: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes
@@ -44,12 +44,12 @@ public struct POSTSCRIPT_PASSTHROUGH {
         
         /// ByteCount (2 bytes): A 16-bit unsigned integer that specifies the size, in bytes, of the Data field.
         self.byteCount = try dataStream.read(endianess: .littleEndian)
-        guard self.recordSize == 5 + self.byteCount / 2 else {
+        guard self.recordSize == 5 + self.byteCount.wordCount else {
             throw WmfReadError.corrupted
         }
         
         /// Data (variable): An array of bytes of size ByteCount.
-        self.data = try dataStream.readBytes(count: Int(self.byteCount))
+        self.data = try dataStream.readPaddedBytes(count: Int(self.byteCount))
         
         guard (dataStream.position - startPosition) / 2 == self.recordSize else {
             throw WmfReadError.corrupted

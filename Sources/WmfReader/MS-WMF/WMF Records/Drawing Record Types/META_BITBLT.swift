@@ -16,7 +16,7 @@ import Foundation
 /// specify the packet structures of the two forms of META_BITBLT.
 /// The RecordSize and RecordFunction fields SHOULD be used to differentiate between the two forms of META_BITBLT. If the following
 /// Boolean expression is TRUE, a source bitmap is not specified in the record. RecordSize == ((RecordFunction >> 8) + 3)
-public struct META_BITBLT {
+public struct META_BITBLT: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let rasterOperation: UInt32
@@ -95,8 +95,7 @@ public struct META_BITBLT {
             self.target = nil
         }
 
-        guard (dataStream.position - startPosition) / 2 == self.recordSize else {
-            throw WmfReadError.corrupted
-        }
+        // Some writers pad the bitmap, so ignore anything after it.
+        _ = try dataStream.readRestOfRecord(startPosition: startPosition, recordSize: self.recordSize)
     }
 }

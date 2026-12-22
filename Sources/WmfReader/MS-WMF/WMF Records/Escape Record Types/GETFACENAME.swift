@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.6.19 GETFACENAME Record
 /// The GETFACENAME Record gets the font face name
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct GETFACENAME {
+public struct GETFACENAME: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

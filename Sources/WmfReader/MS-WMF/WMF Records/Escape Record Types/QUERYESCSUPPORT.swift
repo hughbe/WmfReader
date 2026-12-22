@@ -11,7 +11,7 @@ import DataStream
 /// The QUERYESCSUPPORT Record queries the printer driver to determine whether a specific WMF escape function is supported
 /// on the output device.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct QUERYESCSUPPORT {
+public struct QUERYESCSUPPORT: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes
@@ -38,7 +38,7 @@ public struct QUERYESCSUPPORT {
         /// EscapeFunction (2 bytes): A 16-bit unsigned integer that defines the escape function. The value MUST be 0x100E
         /// (OPENCHANNEL) from the MetafileEscapes Enumeration (section 2.1.1.17) table.
         self.escapeFunction = try MetafileEscapes(dataStream: &dataStream)
-        guard self.escapeFunction == .OPENCHANNEL else {
+        guard self.escapeFunction == .QUERYESCSUPPORT else {
             throw WmfReadError.corrupted
         }
         

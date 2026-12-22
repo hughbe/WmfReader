@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.6.44 STARTDOC Record
 /// The STARTDOC Record informs the printer driver that a new print job is starting.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct STARTDOC {
+public struct STARTDOC: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes
@@ -47,12 +47,12 @@ public struct STARTDOC {
         guard self.byteCount < 260 else {
             throw WmfReadError.corrupted
         }
-        guard self.recordSize == 5 + self.byteCount / 2 else {
+        guard self.recordSize == 5 + self.byteCount.wordCount else {
             throw WmfReadError.corrupted
         }
         
         /// DocName (variable): A string of ByteCount 8-bit characters that contains the name of the document.
-        let docName = try dataStream.readBytes(count: Int(self.byteCount))
+        let docName = try dataStream.readPaddedBytes(count: Int(self.byteCount))
         guard docName.allSatisfy({ $0 < 0x80 }) else {
             throw WmfReadError.corrupted
         }

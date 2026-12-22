@@ -12,7 +12,7 @@ import DataStream
 /// mix mode is the mode for combining pens, text, hatched brushes, and interiors of filled objects with background colors on the output
 /// surface.
 /// See section 2.3.5 for the specification of other State Record Types.
-public struct META_SETBKMODE {
+public struct META_SETBKMODE: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let bkMode: MixMode

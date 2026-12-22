@@ -14,7 +14,7 @@
 ///  LCS_GM_GRAPHICS = 0x00000002,
 /// LCS_GM_IMAGES = 0x00000004
 /// } GamutMappingIntent;
-public enum GamutMappingIntent: UInt32, DataStreamCreatable {
+public enum GamutMappingIntent: UInt32, DataStreamCreatable, Sendable {
     /// LCS_GM_ABS_COLORIMETRIC: Specifies that the white point SHOULD be maintained. Typically used when logical colors
     /// MUST be matched to their nearest physical color in the destination color gamut.
     /// Intent: Match

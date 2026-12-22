@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.6.16 GETCOLORTABLE Record
 /// The GETCOLORTABLE Record gets color table values from the printer driver.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct GETCOLORTABLE {
+public struct GETCOLORTABLE: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes
@@ -46,7 +46,7 @@ public struct GETCOLORTABLE {
         
         /// ByteCount (2 bytes): A 16-bit unsigned integer that specifies the size, in bytes, of the record data that follows.
         let byteCount: UInt16 = try dataStream.read(endianess: .littleEndian)
-        guard byteCount >= 2 && recordSize == 5 + byteCount / 2 else {
+        guard byteCount >= 2 && recordSize == 5 + byteCount.wordCount else {
             throw WmfReadError.corrupted
         }
         
@@ -61,7 +61,7 @@ public struct GETCOLORTABLE {
         /// UndefinedSpace (variable): An optional field that MUST be ignored.
         /// ColorTable (variable): An array of bytes that define the color table. The location of this field within the record is specified by
         /// the Start field.
-        self.colorTableBuffer = try dataStream.readBytes(count: Int(self.byteCount) - 2)
+        self.colorTableBuffer = try dataStream.readPaddedBytes(count: Int(self.byteCount) - 2)
         
         guard (dataStream.position - startPosition) / 2 == self.recordSize else {
             throw WmfReadError.corrupted

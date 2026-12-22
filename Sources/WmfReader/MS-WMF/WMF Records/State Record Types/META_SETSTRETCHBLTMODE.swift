@@ -9,7 +9,7 @@ import DataStream
 
 /// [MS-WMF] 2.3.5.23 META_SETSTRETCHBLTMODE Record
 /// The META_SETSTRETCHBLTMODE Record defines the bitmap stretching mode in the playback device context.
-public struct META_SETSTRETCHBLTMODE {
+public struct META_SETSTRETCHBLTMODE: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let stretchMode: StretchMode

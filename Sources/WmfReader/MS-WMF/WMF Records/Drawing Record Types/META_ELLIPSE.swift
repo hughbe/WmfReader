@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.3.3 META_ELLIPSE Record
 /// The META_ELLIPSE Record draws an ellipse. The center of the ellipse is the center of the specified bounding rectangle. The ellipse is outlined
 /// by using the pen and is filled by using the brush; these are defined in the playback device context.
-public struct META_ELLIPSE {
+public struct META_ELLIPSE: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let bottomRect: Int16

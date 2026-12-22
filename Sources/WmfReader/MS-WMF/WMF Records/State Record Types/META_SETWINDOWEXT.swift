@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.5.30 META_SETWINDOWEXT Record
 /// The META_SETWINDOWEXT Record defines the horizontal and vertical extents of the output window in the playback device context.
 /// See section 2.3.5 for the specification of other State Record Types.
-public struct META_SETWINDOWEXT {
+public struct META_SETWINDOWEXT: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let y: Int16

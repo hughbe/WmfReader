@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.6.32 POSTSCRIPT_IGNORE Record
 /// The POSTSCRIPT_IGNORE Record informs the device to ignore the PostScript data.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct POSTSCRIPT_IGNORE {
+public struct POSTSCRIPT_IGNORE: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

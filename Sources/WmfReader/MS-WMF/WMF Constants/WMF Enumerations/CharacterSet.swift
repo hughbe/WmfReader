@@ -29,7 +29,7 @@
 ///  EASTEUROPE_CHARSET = 0x000000EE,
 ///  OEM_CHARSET = 0x000000FF
 /// } CharacterSet;
-public enum CharacterSet: UInt8, DataStreamCreatable {
+public enum CharacterSet: UInt8, DataStreamCreatable, Sendable {
     /// ANSI_CHARSET: Specifies the English character set.
     case ansi = 0x00
     

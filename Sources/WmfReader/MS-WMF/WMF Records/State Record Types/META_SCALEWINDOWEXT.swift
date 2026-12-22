@@ -11,7 +11,7 @@ import DataStream
 /// The META_SCALEWINDOWEXT Record scales the horizontal and vertical extents of the output window that is defined in the
 /// playback device context by using the ratios formed by specified multiplicands and divisors.
 /// See section 2.3.5 for the specification of other State Record Types.
-public struct META_SCALEWINDOWEXT {
+public struct META_SCALEWINDOWEXT: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let yDenom: Int16

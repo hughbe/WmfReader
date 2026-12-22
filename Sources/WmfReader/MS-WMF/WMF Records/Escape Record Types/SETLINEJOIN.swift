@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.6.41 SETLINEJOIN Record
 /// The SETLINEJOIN Record specifies the type of line-joining to use in subsequent graphics operations.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct SETLINEJOIN {
+public struct SETLINEJOIN: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

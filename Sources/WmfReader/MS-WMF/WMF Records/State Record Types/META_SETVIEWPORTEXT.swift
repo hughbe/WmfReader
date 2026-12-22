@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.5.28 META_SETVIEWPORTEXT Record
 /// The META_SETVIEWPORTEXT Record sets the horizontal and vertical extents of the viewport in the playback device context.
 /// See section 2.3.5 for the specification of other State Record Types.
-public struct META_SETVIEWPORTEXT {
+public struct META_SETVIEWPORTEXT: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let y: Int16

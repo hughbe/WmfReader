@@ -92,7 +92,7 @@ import DataStream
 ///  META_STRETCHBLT
 /// The meanings of the high-order bytes of these record type fields are specified in the respective sections that define them.
 /// A record type is not defined for the WMF header record, because only one can be present as the first record in the metafile.
-public enum RecordType: UInt16, DataStreamCreatable {
+public enum RecordType: UInt16, CaseIterable, DataStreamCreatable, Sendable {
     /// META_EOF: This record specifies the end of the file, the last record in the metafile.
     case META_EOF = 0x0000
     
@@ -333,4 +333,24 @@ public enum RecordType: UInt16, DataStreamCreatable {
     
     /// META_CREATEREGION: This record defines a region.
     case META_CREATEREGION = 0x06FF
+    
+    /// The record type whose low byte matches the low byte of `recordFunction`, or `nil` if there is none. A record only has to match
+    /// the low byte: the high byte is the number of 16-bit parameters, which can differ.
+    public init?(recordFunction: UInt16) {
+        guard let value = Self.byLowByte[Int(recordFunction & 0xFF)] else {
+            return nil
+        }
+        
+        self = value
+    }
+    
+    /// Each value at the index of its low byte. No two values share a low byte.
+    private static let byLowByte: [RecordType?] = {
+        var result = [RecordType?](repeating: nil, count: 256)
+        for value in allCases {
+            result[Int(value.rawValue & 0xFF)] = value
+        }
+        
+        return result
+    }()
 }

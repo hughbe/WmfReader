@@ -11,7 +11,7 @@ import DataStream
 /// The SPCLPASSTHROUGH2 Record enables documents to include private procedures and other resources to send to the printer
 /// driver.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct SPCLPASSTHROUGH2 {
+public struct SPCLPASSTHROUGH2: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes
@@ -49,7 +49,7 @@ public struct SPCLPASSTHROUGH2 {
         guard self.byteCount >= 6 else {
             throw WmfReadError.corrupted
         }
-        guard self.recordSize == 8 + self.byteCount / 2 else {
+        guard self.recordSize == 5 + self.byteCount.wordCount else {
             throw WmfReadError.corrupted
         }
         
@@ -58,12 +58,12 @@ public struct SPCLPASSTHROUGH2 {
         
         /// Size (2 bytes): A 16-bit unsigned integer that specifies the size, in bytes, of the RawData field.
         self.size = try dataStream.read(endianess: .littleEndian)
-        guard self.recordSize == 8 + self.size / 2 else {
+        guard self.recordSize == 8 + self.size.wordCount else {
             throw WmfReadError.corrupted
         }
         
         /// RawData (variable): The Size-length byte array of unprocessed private data to send to the printer driver.
-        self.rawData = try dataStream.readBytes(count: Int(self.size))
+        self.rawData = try dataStream.readPaddedBytes(count: Int(self.size))
         
         guard (dataStream.position - startPosition) / 2 == self.recordSize else {
             throw WmfReadError.corrupted

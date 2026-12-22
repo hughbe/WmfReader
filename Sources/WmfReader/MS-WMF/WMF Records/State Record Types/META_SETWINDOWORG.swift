@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.5.31 META_SETWINDOWORG Record
 /// The META_SETWINDOWORG Record defines the output window origin in the playback device context.
 /// See section 2.3.5 for the specification of other State Record Types.
-public struct META_SETWINDOWORG {
+public struct META_SETWINDOWORG: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let y: Int16

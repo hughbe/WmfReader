@@ -9,7 +9,7 @@ import DataStream
 
 /// [MS-WMF] 2.2.2.6 CIEXYZ Object
 /// The CIEXYZ Object defines information about the CIEXYZ chromaticity object.
-public struct CIEXYZ {
+public struct CIEXYZ: Hashable, Sendable {
     public let ciexyzX: Int32
     public let ciexyzY: Int32
     public let ciexyzZ: Int32

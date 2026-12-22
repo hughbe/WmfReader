@@ -12,7 +12,7 @@ import DataStream
 /// specifying the number of bytes to inject, a 16-bit quantity specifying the injection point, and a 16-bit quantity specifying the page
 /// number, followed by the bytes to inject.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct POSTSCRIPT_INJECTION {
+public struct POSTSCRIPT_INJECTION: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes
@@ -45,12 +45,12 @@ public struct POSTSCRIPT_INJECTION {
         
         /// ByteCount (2 bytes): A 16-bit unsigned integer that specifies the size, in bytes, of the Data field.
         self.byteCount = try dataStream.read(endianess: .littleEndian)
-        guard self.recordSize == 5 + self.byteCount / 2 else {
+        guard self.recordSize == 5 + self.byteCount.wordCount else {
             throw WmfReadError.corrupted
         }
         
         /// Data (variable): An array of bytes of size ByteCount.
-        self.data = try dataStream.readBytes(count: Int(self.byteCount))
+        self.data = try dataStream.readPaddedBytes(count: Int(self.byteCount))
         
         guard (dataStream.position - startPosition) / 2 == self.recordSize else {
             throw WmfReadError.corrupted

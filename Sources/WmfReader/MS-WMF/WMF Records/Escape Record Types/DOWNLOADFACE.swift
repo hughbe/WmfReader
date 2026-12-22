@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.6.8 DOWNLOADFACE Record
 /// The DOWNLOADFACE Record sends the font face.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct DOWNLOADFACE {
+public struct DOWNLOADFACE: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

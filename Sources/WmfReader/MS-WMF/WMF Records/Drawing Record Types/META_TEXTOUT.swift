@@ -12,11 +12,12 @@ import Foundation
 /// The META_TEXTOUT Record outputs a character string at the specified location by using the font, background color, and text
 /// color that are defined in the playback device context.
 /// See section 2.3.3 for the specification of other Drawing Records.
-public struct META_TEXTOUT {
+public struct META_TEXTOUT: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let stringLength: Int16
     public let string: String
+    public let stringBytes: [UInt8]
     public let yStart: Int16
     public let xStart: Int16
     
@@ -39,7 +40,7 @@ public struct META_TEXTOUT {
         
         /// StringLength (2 bytes): A 16-bit signed integer that defines the length of the string, in bytes, pointed to by String.
         self.stringLength = try dataStream.read(endianess: .littleEndian)
-        guard self.recordSize == 6 + Int(ceil(Double(stringLength) / 2)) else {
+        guard self.stringLength >= 0 && self.recordSize == 6 + (Int(self.stringLength) + 1) / 2 else {
             throw WmfReadError.corrupted
         }
         
@@ -47,11 +48,10 @@ public struct META_TEXTOUT {
         /// be of a size greater than or equal to StringLength + 1. A variable-length string that specifies the text to be drawn. The
         /// string does not need to be null-terminated, because StringLength specifies the length of the string. The string is written
         /// at the location specified by the XStart and YStart fields. See section 2.3.3.5 for information about the encoding of the field.
-        self.string = try dataStream.readString(count: Int(self.stringLength), encoding: .ascii) ?? ""
-        
-        if (self.stringLength % 2) != 0 {
-            let _: UInt8 = try dataStream.read()
-        }
+        /// Decoding the string needs the character set of the font selected at this point, which this record doesn't have. `stringBytes`
+        /// keeps the bytes as they are in the file, and `string` has them decoded as ISO 8859-1.
+        self.stringBytes = try dataStream.readPaddedBytes(count: Int(self.stringLength))
+        self.string = String(latin1: self.stringBytes)
         
         /// YStart (2 bytes): A 16-bit signed integer that defines the vertical (y-axis) coordinate, in logical units, of the point where
         /// drawing is to start.

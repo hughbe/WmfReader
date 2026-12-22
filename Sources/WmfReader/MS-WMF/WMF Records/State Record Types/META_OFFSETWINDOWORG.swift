@@ -11,7 +11,7 @@ import DataStream
 /// The META_OFFSETWINDOWORG Record moves the output window origin in the playback device context by specified horizontal
 /// and vertical offsets
 /// See section 2.3.5 for the specification of other State Record Types.
-public struct META_OFFSETWINDOWORG {
+public struct META_OFFSETWINDOWORG: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let yOffset: Int16

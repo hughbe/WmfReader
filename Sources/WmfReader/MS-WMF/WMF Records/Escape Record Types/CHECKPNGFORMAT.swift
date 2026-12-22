@@ -11,7 +11,7 @@ import DataStream
 /// The CHECKPNGFORMAT Record queries the driver to see if it can handle the given PNG image and parses the PNG image to
 /// determine whether the driver can support it.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct CHECKPNGFORMAT {
+public struct CHECKPNGFORMAT: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes
@@ -44,12 +44,12 @@ public struct CHECKPNGFORMAT {
         
         /// ByteCount (2 bytes): A 16-bit unsigned integer that specifies the size, in bytes, of the PNGBuffer field.
         self.byteCount = try dataStream.read(endianess: .littleEndian)
-        guard self.recordSize == 5 + self.byteCount / 2 else {
+        guard self.recordSize == 5 + self.byteCount.wordCount else {
             throw WmfReadError.corrupted
         }
         
         /// PNGBuffer (variable): A buffer of PNG image data.
-        self.pngBuffer = try dataStream.readBytes(count: Int(self.byteCount))
+        self.pngBuffer = try dataStream.readPaddedBytes(count: Int(self.byteCount))
         
         guard (dataStream.position - startPosition) / 2 == self.recordSize else {
             throw WmfReadError.corrupted

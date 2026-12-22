@@ -9,7 +9,7 @@ import DataStream
 
 /// [MS-WMF] 2.3.5.24 META_SETTEXTALIGN Record
 /// The META_SETTEXTALIGN Record defines text-alignment values in the playback device context.
-public struct META_SETTEXTALIGN {
+public struct META_SETTEXTALIGN: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let textAlignmentMode: UInt16

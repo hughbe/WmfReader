@@ -72,7 +72,7 @@
 ///  MXDC_ESCAPE = 0x101A,
 ///  SPCLPASSTHROUGH2 = 0x11D8
 /// } MetafileEscapes;
-public enum MetafileEscapes: UInt16, DataStreamCreatable {
+public enum MetafileEscapes: UInt16, DataStreamCreatable, Sendable {
     /// NEWFRAME: Notifies the printer driver that the application has finished writing to a page.
     case NEWFRAME = 0x0001
     

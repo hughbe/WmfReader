@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.5.27 META_SETTEXTJUSTIFICATION Record
 /// The META_SETTEXTJUSTIFICATION Record defines the amount of space to add to break characters in a string of justified text.
 /// See section 2.3.5 for the specification of other State Record Types.
-public struct META_SETTEXTJUSTIFICATION {
+public struct META_SETTEXTJUSTIFICATION: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let breakCount: UInt16

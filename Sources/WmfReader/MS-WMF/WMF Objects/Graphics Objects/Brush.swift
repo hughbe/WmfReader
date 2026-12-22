@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.2.1.1 Brush Object
 /// The Brush Object defines the style, color, and pattern of a brush. Brush Objects are created by the META_CREATEBRUSHINDIRECT
 /// (section 2.3.4.1), META_CREATEPATTERNBRUSH (section 2.3.4.4) and META_DIBCREATEPATTERNBRUSH (section 2.3.4.8) records.
-public struct Brush {
+public struct Brush: Hashable, Sendable {
     public let brushStyle: BrushStyle
     public let colorRef: ColorRef
     public let brushHatch: BrushHatch
@@ -51,7 +51,7 @@ public struct Brush {
         }
     }
     
-    public enum BrushHatch {
+    public enum BrushHatch: Hashable, Sendable {
         case none
         case bitmap16(_: Bitmap16)
         case dib(_: DeviceIndependentBitmap)

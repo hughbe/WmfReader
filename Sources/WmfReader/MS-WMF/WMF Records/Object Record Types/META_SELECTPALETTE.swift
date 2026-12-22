@@ -11,7 +11,7 @@ import DataStream
 /// The META_SELECTPALETTE Record defines the current logical palette with a specified Palette Object (section 2.2.1.3).
 /// The WMF Object Table refers to an indexed table of WMF Objects (section 2.2) that are defined in the metafile. See section 3.1.4.1 formore information.
 /// See section 2.3.4 for the specification of other Object Records.
-public struct META_SELECTPALETTE {
+public struct META_SELECTPALETTE: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let palette: UInt16

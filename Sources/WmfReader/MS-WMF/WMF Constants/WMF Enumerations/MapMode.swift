@@ -23,7 +23,7 @@
 ///  MM_ISOTROPIC = 0x0007,
 ///  MM_ANISOTROPIC = 0x0008
 /// } MapMode;
-public enum MapMode: UInt16, DataStreamCreatable {
+public enum MapMode: UInt16, DataStreamCreatable, Sendable {
     case none = 0x0000
     
     /// MM_TEXT: Each logical unit is mapped to one device pixel. Positive x is to the right; positive y is down.

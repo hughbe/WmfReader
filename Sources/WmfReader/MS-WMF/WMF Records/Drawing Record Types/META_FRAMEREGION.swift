@@ -12,7 +12,7 @@ import DataStream
 /// The WMF Object Table refers to an indexed table of WMF Objects (section 2.2) that are defined in the metafile. See section
 /// 3.1.4.1 for more information. 
 /// See section 2.3.3 for the specification of other Drawing Records.
-public struct META_FRAMEREGION {
+public struct META_FRAMEREGION: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let region: UInt16

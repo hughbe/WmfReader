@@ -9,7 +9,7 @@ import DataStream
 
 /// [MS-WMF] 2.2.2.3 BitmapInfoHeader Object
 /// The BitmapInfoHeader Object contains information about the dimensions and color format of a device-independent bitmap (DIB).
-public struct BitmapInfoHeader {
+public struct BitmapInfoHeader: Hashable, Sendable {
     public let headerSize: UInt32
     public let width: Int32
     public let height: Int32
@@ -63,7 +63,8 @@ public struct BitmapInfoHeader {
         /// Compression (4 bytes): A 32-bit unsigned integer that defines the compression mode of the DIB. This value MUST be in the
         /// Compression Enumeration (section 2.1.1.7). This value MUST NOT specify a compressed format if the DIB is a top-down bitmap,
         /// as indicated by the Height value.
-        guard let compression = Compression(rawValue: UInt16(try dataStream.read(endianess: .littleEndian) as UInt32)) else {
+        guard let rawCompression = UInt16(exactly: try dataStream.read(endianess: .littleEndian) as UInt32),
+              let compression = Compression(rawValue: rawCompression) else {
             throw WmfReadError.corrupted
         }
         
