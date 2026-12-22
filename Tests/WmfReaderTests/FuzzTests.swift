@@ -95,9 +95,9 @@ final class FuzzTests: XCTestCase {
     /// Every kind of record in the sample files, at most 4 KB each, with the first bytes damaged.
     func testDamagedRecords() throws {
         var samples: [UInt16: [UInt8]] = [:]
-        let urls = ["wmf", "WMF"].flatMap { Bundle.module.urls(forResourcesWithExtension: $0, subdirectory: nil) ?? [] }
-        for url in urls.sorted(by: { $0.path < $1.path }) {
-            guard let file = try? WmfFile(data: Data(contentsOf: url)) else { continue }
+        let paths = ["wmf", "WMF"].flatMap { Bundle.module.paths(forResourcesOfType: $0, inDirectory: nil) }
+        for path in paths.sorted() {
+            guard let file = try? WmfFile(data: Data(contentsOf: URL(fileURLWithPath: path))) else { continue }
             var stream = file.data
             while stream.remainingCount >= 6 {
                 let start = stream.position

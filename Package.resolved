@@ -1,5 +1,4 @@
 {
-  "originHash" : "6247c1741c1d218c1abce84a891f04f8003c6663061f383c2818ae879337059c",
   "pins" : [
     {
       "identity" : "datastream",
@@ -29,5 +28,5 @@
       }
     }
   ],
-  "version" : 3
+  "version" : 2
 }
