@@ -11,7 +11,7 @@ import DataStream
 /// The META_LINETO Record draws a line from the drawing position that is defined in the playback device context up to, but not including,
 /// the specified point.
 /// See section 2.3.3 for the specification of other Drawing Records.
-public struct META_LINETO {
+public struct META_LINETO: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let x: Int16

@@ -9,7 +9,7 @@ import DataStream
 
 /// [MS-WMF] 2.2.2.18 Rect Object
 /// The Rect Object defines a rectangle.
-public struct Rect {
+public struct Rect: Hashable, Sendable {
     public let left: Int16
     public let top: Int16
     public let right: Int16

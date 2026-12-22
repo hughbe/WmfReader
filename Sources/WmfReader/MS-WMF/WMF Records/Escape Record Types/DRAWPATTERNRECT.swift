@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.6.10 DRAWPATTERNRECT Record
 /// The DRAWPATTERNRECT Record draws a rectangle with a defined pattern.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct DRAWPATTERNRECT {
+public struct DRAWPATTERNRECT: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

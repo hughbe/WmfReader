@@ -10,7 +10,7 @@
 /// can be combined to specify multiple options, with the restriction that only one flag can be chosen that alters the drawing position in the
 /// playback device context.
 /// Vertical text alignment is performed when the font has a vertical default baseline, such as Kanji.
-public struct VerticalTextAlignmentMode: OptionSet, DataStreamCreatable {
+public struct VerticalTextAlignmentMode: OptionSet, DataStreamCreatable, Hashable, Sendable {
     public let rawValue: UInt16
     
     public init(rawValue: UInt16) {

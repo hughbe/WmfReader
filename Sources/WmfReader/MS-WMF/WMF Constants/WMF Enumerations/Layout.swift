@@ -13,7 +13,7 @@
 ///  LAYOUT_RTL = 0x0001,
 ///  LAYOUT_BITMAPORIENTATIONPRESERVED = 0x0008
 /// } Layout;
-public enum Layout: UInt16, DataStreamCreatable {
+public enum Layout: UInt16, DataStreamCreatable, Sendable {
     /// LAYOUT_LTR: Sets the default horizontal layout to be left-to-right.
     case ltr = 0x0000
     

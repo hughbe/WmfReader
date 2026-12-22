@@ -16,7 +16,7 @@
 ///  HS_CROSS = 0x0004,
 ///  HS_DIAGCROSS = 0x0005
 /// } HatchStyle;
-public enum HatchStyle: UInt16, DataStreamCreatable {
+public enum HatchStyle: UInt16, DataStreamCreatable, Sendable {
     /// HS_HORIZONTAL: A horizontal hatch.
     case horizontal = 0x0000
     

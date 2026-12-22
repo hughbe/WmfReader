@@ -11,7 +11,7 @@ import DataStream
 /// The META_RESTOREDC Record restores the playback device context from a previously saved device context.
 /// See section 3.1.5 for a description of the state defined by the playback device context.
 /// See section 2.3.5 for the specification of other State Record Types.
-public struct META_RESTOREDC {
+public struct META_RESTOREDC: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let nSavedDC: UInt16

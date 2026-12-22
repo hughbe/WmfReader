@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.5.9 META_RESIZEPALETTE Record
 /// The META_RESIZEPALETTE Record redefines the size of the logical palette that is defined in the playback device context.
 /// See section 2.3.5 for the specification of other State Record Types.
-public struct META_RESIZEPALETTE {
+public struct META_RESIZEPALETTE: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let numberOfEntries: UInt16

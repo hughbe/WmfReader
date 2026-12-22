@@ -303,7 +303,7 @@
 /// and WHITENESS.
 /// When the source and destination bitmaps are monochrome, a bit value of 0 represents a black pixel and a bit value of 1 represents a white
 /// pixel. When the source and the destination bitmaps are color, those colors are represented with red green blue (RGB) values.
-public enum TernaryRasterOperation: UInt16, DataStreamCreatable {
+public enum TernaryRasterOperation: UInt16, DataStreamCreatable, Sendable {
     /// BLACKNESS: Reverse Polish = 00000042 Common = 0
     case BLACKNESS = 0x00
 

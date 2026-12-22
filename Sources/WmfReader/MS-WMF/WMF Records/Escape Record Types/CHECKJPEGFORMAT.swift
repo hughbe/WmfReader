@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.6.4 CHECKJPEGFORMAT Record
 /// The CHECKJPEGFORMAT Record specifies whether the printer driver supports JPEG image output.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct CHECKJPEGFORMAT {
+public struct CHECKJPEGFORMAT: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes
@@ -43,12 +43,12 @@ public struct CHECKJPEGFORMAT {
         
         /// ByteCount (2 bytes): A 16-bit unsigned integer that specifies the size, in bytes, of the JPEGBuffer field.
         self.byteCount = try dataStream.read(endianess: .littleEndian)
-        guard self.recordSize == 5 + self.byteCount / 2 else {
+        guard self.recordSize == 5 + self.byteCount.wordCount else {
             throw WmfReadError.corrupted
         }
         
         /// JPEGBuffer (variable): A buffer of JPEG image data.
-        self.jpegBuffer = try dataStream.readBytes(count: Int(self.byteCount))
+        self.jpegBuffer = try dataStream.readPaddedBytes(count: Int(self.byteCount))
         
         guard (dataStream.position - startPosition) / 2 == self.recordSize else {
             throw WmfReadError.corrupted

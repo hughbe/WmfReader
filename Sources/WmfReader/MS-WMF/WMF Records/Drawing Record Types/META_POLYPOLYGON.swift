@@ -11,7 +11,7 @@ import DataStream
 /// The META_POLYPOLYGON Record paints a series of closed polygons. Each polygon is outlined by using the pen and filled by using the
 /// brush and polygon fill mode; these are defined in the playback device context. The polygons drawn by this function can overlap.
 /// See section 2.3.3 for the specification of other Drawing Records.
-public struct META_POLYPOLYGON {
+public struct META_POLYPOLYGON: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let polyPolygon: PolyPolygon

@@ -13,7 +13,7 @@
 ///  PC_EXPLICIT = 0x02,
 ///  PC_NOCOLLAPSE = 0x04
 /// } PaletteEntryFlag;
-public enum PaletteEntryFlag: UInt8, DataStreamCreatable {
+public enum PaletteEntryFlag: UInt8, DataStreamCreatable, Sendable {
     case none = 0x00
     
     /// PC_RESERVED: Specifies that the logical palette entry be used for palette animation. This value prevents other windows from

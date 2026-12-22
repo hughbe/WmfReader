@@ -13,7 +13,7 @@
 ///  METAVERSION100 = 0x0100,
 ///  METAVERSION300 = 0x0300
 /// } MetafileVersion;
-public enum MetafileVersion: UInt16, DataStreamCreatable {
+public enum MetafileVersion: UInt16, DataStreamCreatable, Sendable {
     /// METAVERSION100: DIBs are not supported.
     case version100 = 0x0100
     

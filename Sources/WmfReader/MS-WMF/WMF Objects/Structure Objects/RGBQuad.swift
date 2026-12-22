@@ -9,12 +9,19 @@ import DataStream
 
 /// [MS-WMF] 2.2.2.20 RGBQuad Object
 /// The RGBQuad Object defines the pixel color values in an uncompressed DIB Object (section 2.2.2.9).
-public struct RGBQuad {
+public struct RGBQuad: Hashable, Sendable {
     public let blue: UInt8
     public let green: UInt8
     public let red: UInt8
     public let reserved: UInt8
 
+    public init(blue: UInt8, green: UInt8, red: UInt8, reserved: UInt8 = 0) {
+        self.blue = blue
+        self.green = green
+        self.red = red
+        self.reserved = reserved
+    }
+    
     public init(dataStream: inout DataStream) throws {
         /// Blue (1 byte): An 8-bit unsigned integer that defines the relative intensity of blue.
         self.blue = try dataStream.read()

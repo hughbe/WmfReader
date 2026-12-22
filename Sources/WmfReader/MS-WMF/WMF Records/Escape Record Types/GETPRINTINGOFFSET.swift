@@ -11,7 +11,7 @@ import DataStream
 /// The GETPRINTINGOFFSET Record retrieves the offset from the upper-left corner of the physical page where the actual
 /// printing or drawing begins.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct GETPRINTINGOFFSET {
+public struct GETPRINTINGOFFSET: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

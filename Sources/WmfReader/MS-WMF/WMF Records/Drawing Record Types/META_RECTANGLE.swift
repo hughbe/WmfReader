@@ -11,7 +11,7 @@ import DataStream
 /// The META_RECTANGLE Record paints a rectangle. The rectangle is outlined by using the pen and filled by using the brush that are defined
 /// in the playback device context.
 /// See section 2.3.3 for the specification of other Drawing Records.
-public struct META_RECTANGLE {
+public struct META_RECTANGLE: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let bottomRect: Int16

@@ -9,7 +9,7 @@ import DataStream
 
 /// [MS-WMF] 2.2.2.16 PointS Object
 /// The PointS Object defines the x- and y-coordinates of a point.
-public struct PointS {
+public struct PointS: Hashable, Sendable {
     public let x: Int16
     public let y: Int16
     

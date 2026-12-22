@@ -14,7 +14,7 @@ import DataStream
 /// position-specific data that assumes the location of a particular record within the metafile, because one metafile might be embedded
 /// within another.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct META_ESCAPE {
+public struct META_ESCAPE: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let data: EscapeData
@@ -37,7 +37,7 @@ public struct META_ESCAPE {
         }
         
         func readString(recordSize: UInt32) throws -> String {
-            let string = try dataStream.readString(count: Int(recordSize * 2) - 6, encoding: .ascii)?.trimmingCharacters(in: ["\0"]) ?? ""
+            let string = String(latin1: try dataStream.readRestOfRecord(startPosition: startPosition, recordSize: recordSize)).trimmingCharacters(in: ["\0"])
             guard (dataStream.position - startPosition) / 2 == recordSize else {
                 throw WmfReadError.corrupted
             }
@@ -61,7 +61,7 @@ public struct META_ESCAPE {
         
         // Peek at the byte count. If it is invalid, interpret this as a string.
         let byteCount: UInt16 = try dataStream.read(endianess: .littleEndian)
-        guard recordSize == 5 + byteCount / 2 else {
+        guard recordSize == 5 + byteCount.wordCount else {
             dataStream.position = position
             self.data = .string(try readString(recordSize: recordSize))
             return
@@ -75,12 +75,12 @@ public struct META_ESCAPE {
         }
     }
     
-    public enum EscapeData {
+    public enum EscapeData: Hashable, Sendable {
         case string(_: String)
         case escape(_: META_ESCAPEDATA)
     }
     
-    public struct META_ESCAPEDATA {
+    public struct META_ESCAPEDATA: Hashable, Sendable {
         public let escapeFunction: MetafileEscapes
         public let byteCount: UInt16
         public let escapeData: [UInt8]
@@ -92,12 +92,12 @@ public struct META_ESCAPE {
             
             /// ByteCount (2 bytes): A 16-bit unsigned integer that specifies the size, in bytes, of the EscapeData field.
             self.byteCount = try dataStream.read(endianess: .littleEndian)
-            guard recordSize == 5 + self.byteCount / 2 else {
+            guard recordSize == 5 + self.byteCount.wordCount else {
                 throw WmfReadError.corrupted
             }
             
             /// EscapeData (variable): An array of bytes of size ByteCount.
-            self.escapeData = try dataStream.readBytes(count: Int(self.byteCount))
+            self.escapeData = try dataStream.readPaddedBytes(count: Int(self.byteCount))
         }
     }
 }

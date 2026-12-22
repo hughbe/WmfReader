@@ -12,7 +12,7 @@
 ///  ALTERNATE = 0x0001,
 ///  WINDING = 0x0002
 /// } PolyFillMode;
-public enum PolyFillMode: UInt16, DataStreamCreatable {
+public enum PolyFillMode: UInt16, DataStreamCreatable, Sendable {
     /// ALTERNATE: Selects alternate mode (fills the area between odd-numbered and even-numbered polygon sides on each scan line).
     case alternate = 0x0001
     

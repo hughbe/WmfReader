@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.2.2.5 BitmapV5Header Object
 /// The BitmapV5Header Object contains information about the dimensions and color format of a device-independent bitmap (DIB). It is
 /// an extension of the BitmapV4Header Object (section 2.2.2.4).<47>
-public struct BitmapV5Header {
+public struct BitmapV5Header: Hashable, Sendable {
     public let bitmapV4Header: BitmapV4Header
     public let intent: GamutMappingIntent
     public let profileData: UInt32

@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.3.7 META_FLOODFILL Record
 /// The META_FLOODFILL Record fills an area of the output surface with the brush that is defined in the playback device context.
 /// See section 2.3.3 for the specification of other Drawing Records.
-public struct META_FLOODFILL {
+public struct META_FLOODFILL: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let colorRef: ColorRef

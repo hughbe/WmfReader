@@ -90,7 +90,7 @@
 /// R2_NOTXORPEN Invisible blue line
 /// R2_WHITE Visible white line
 /// R2_XORPEN Visible red/green line
-public enum BinaryRasterOperation: UInt16, DataStreamCreatable {
+public enum BinaryRasterOperation: UInt16, DataStreamCreatable, Sendable {
     /// R2_BLACK: 0, Pixel is always 0.
     case black = 0x0001
     

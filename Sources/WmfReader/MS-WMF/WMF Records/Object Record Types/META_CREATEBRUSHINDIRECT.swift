@@ -18,7 +18,7 @@ import DataStream
 /// BS_DIBPATTERNPT Same as preceding BS_PATTERN.
 /// BS_HATCHED A hatched Brush Object.
 /// See section 2.3.4 for the specification of other Object Records.
-public struct META_CREATEBRUSHINDIRECT {
+public struct META_CREATEBRUSHINDIRECT: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let logBrush: LogBrush

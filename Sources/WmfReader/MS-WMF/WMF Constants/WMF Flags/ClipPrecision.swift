@@ -8,7 +8,7 @@
 /// [MS-WMF] 2.1.2.1 ClipPrecision Flags
 /// ClipPrecision Flags specify clipping precision, which defines how to clip characters that are partially outside a clipping region. These flags
 /// can be combined to specify multiple options.
-public struct ClipPrecision: OptionSet, DataStreamCreatable {
+public struct ClipPrecision: OptionSet, DataStreamCreatable, Hashable, Sendable {
     public let rawValue: UInt8
     
     public init(rawValue: UInt8) {
@@ -22,7 +22,7 @@ public struct ClipPrecision: OptionSet, DataStreamCreatable {
     public static let characterPrecis = ClipPrecision(rawValue: 0x01)
     
     /// CLIP_STROKE_PRECIS 0x00000002 This value MAY be returned when enumerating rasterized, TrueType and vector fonts.<31>
-    public static let strokePrecis = ClipPrecision(rawValue: 0x01)
+    public static let strokePrecis = ClipPrecision(rawValue: 0x02)
     
     /// CLIP_LH_ANGLES 0x00000010 This value is used to control font rotation, as follows:
     ///  If set, the rotation for all fonts SHOULD be determined by the orientation of the coordinate system; that is, whether the orientation is

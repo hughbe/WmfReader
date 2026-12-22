@@ -11,7 +11,7 @@ import DataStream
 /// The META_SELECTCLIPREGION Record specifies a Region Object (section 2.2.1.5) to be the current clipping region.
 /// The WMF Object Table refers to an indexed table of WMF Objects (section 2.2) that are defined in the metafile. See section 3.1.4.1 formore information.
 /// See section 2.3.4 for the specification of other Object Records.
-public struct META_SELECTCLIPREGION {
+public struct META_SELECTCLIPREGION: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let region: UInt16

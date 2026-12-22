@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.5.18 META_SETMAPPERFLAGS Record
 /// The META_SETMAPPERFLAGS Record defines the algorithm that the font mapper uses when it maps logical fonts to physical fonts.
 /// See section 2.3.5 for the specification of other State Record Types.
-public struct META_SETMAPPERFLAGS {
+public struct META_SETMAPPERFLAGS: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let mapperValues: UInt32

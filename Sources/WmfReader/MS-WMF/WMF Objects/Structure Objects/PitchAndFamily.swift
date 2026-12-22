@@ -10,29 +10,23 @@ import DataStream
 /// [MS-WMF] 2.2.2.14 PitchAndFamily Object
 /// The PitchAndFamily Object specifies the pitch and family properties of a Font Object (section 2.2.1.2). Pitch refers to the width of the
 /// characters, and family refers to the general appearance of a font.
-public struct PitchAndFamily {
+public struct PitchAndFamily: Hashable, Sendable {
     public let family: FamilyFont
     public let pitch: PitchFont
     
     public init(dataStream: inout DataStream) throws {
         var flags: BitFieldReader<UInt8> = try dataStream.readBits(endianess: .littleEndian)
         
-        /// Family (4 bits): A property of a font that describes its general appearance. This MUST be a value in the FamilyFont Enumeration
-        /// (section 2.1.1.8).
-        guard let family = FamilyFont(rawValue: flags.readBits(count: 4)) else {
-            throw WmfReadError.corrupted
-        }
-        
-        self.family = family
+        /// The specification draws the most significant bit first, so Family is in the high 4 bits and Pitch in the low 2, as in the
+        /// lfPitchAndFamily member of the Windows LOGFONT structure.
+        /// Pitch (2 bits): A property of a font that describes the pitch, of the characters. This MUST be a value in the PitchFont Enumeration
+        /// (section 2.1.1.24). The one other value, 3, is read as the default pitch.
+        self.pitch = PitchFont(rawValue: flags.readBits(count: 2)) ?? .default
         
         let _: UInt8 = flags.readBits(count: 2)
         
-        /// Pitch (2 bits): A property of a font that describes the pitch, of the characters. This MUST be a value in the PitchFont Enumeration
-        /// (section 2.1.1.24).
-        guard let pitch = PitchFont(rawValue: flags.readBits(count: 2)) else {
-            throw WmfReadError.corrupted
-        }
-        
-        self.pitch = pitch
+        /// Family (4 bits): A property of a font that describes its general appearance. This MUST be a value in the FamilyFont Enumeration
+        /// (section 2.1.1.8). Any other value is read as "don't care", because the family is only a hint for choosing a font.
+        self.family = FamilyFont(rawValue: flags.readBits(count: 4)) ?? .dontCare
     }
 }

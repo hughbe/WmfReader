@@ -9,7 +9,7 @@ import DataStream
 
 /// [MS-WMF] 2.2.2.8 ColorRef Object
 /// The ColorRef Object defines the RGB color.
-public struct ColorRef {
+public struct ColorRef: Hashable, Sendable {
     public let red: UInt8
     public let green: UInt8
     public let blue: UInt8

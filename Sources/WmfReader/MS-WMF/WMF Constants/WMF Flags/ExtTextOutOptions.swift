@@ -7,7 +7,7 @@
 
 /// [MS-WMF] 2.1.2.2 ExtTextOutOptions Flags
 /// ExtTextOutOptions Flags specify various characteristics of the output of text. These flags can be combined to specify multiple options.
-public struct ExtTextOutOptions: OptionSet, DataStreamCreatable {
+public struct ExtTextOutOptions: OptionSet, DataStreamCreatable, Hashable, Sendable {
     public let rawValue: UInt16
     
     public init(rawValue: UInt16) {
@@ -43,6 +43,7 @@ public struct ExtTextOutOptions: OptionSet, DataStreamCreatable {
         .opaque,
         .clipped,
         .glyphIndex,
+        .rtlLeading,
         .numericsLocal,
         .numericsLatin,
         .pdy

@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.6.21 GETPHYSPAGESIZE Record
 /// The GETPHYSPAGESIZE Record retrieves the physical page size and copies it to a specified location.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct GETPHYSPAGESIZE {
+public struct GETPHYSPAGESIZE: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

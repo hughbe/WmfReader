@@ -14,7 +14,7 @@
 ///  PostScriptRoundCap = 1,
 ///  PostScriptSquareCap = 2
 /// } PostScriptCap;
-public enum PostScriptCap: Int32, DataStreamCreatable {
+public enum PostScriptCap: Int32, DataStreamCreatable, Sendable {
     /// PostScriptNotSet: Specifies that the line-ending style has not been set and that a default style can be used.<22>
     case notSet = -2
     

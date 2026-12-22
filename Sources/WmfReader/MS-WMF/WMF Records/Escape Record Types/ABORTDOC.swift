@@ -11,7 +11,7 @@ import DataStream
 /// The ABORTDOC Record stops processing the current document and erases everything drawn since the last STARTDOC Record
 /// (section 2.3.6.44) was processed.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct ABORTDOC {
+public struct ABORTDOC: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

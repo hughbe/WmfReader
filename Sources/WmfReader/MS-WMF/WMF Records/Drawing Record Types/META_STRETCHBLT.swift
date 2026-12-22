@@ -20,7 +20,7 @@ import Foundation
 /// The RecordSize and RecordFunction fields SHOULD be used to differentiate between the two forms of META_STRETCHBLT. If the
 /// following Boolean expression is TRUE, a source bitmap is not specified in the record. RecordSize == ((RecordFunction >> 8) + 3)
 /// See section 2.3.1 for the specification of additional bitmap records.
-public struct META_STRETCHBLT {
+public struct META_STRETCHBLT: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let rasterOperation: UInt32
@@ -107,8 +107,7 @@ public struct META_STRETCHBLT {
             self.target = nil
         }
 
-        guard (dataStream.position - startPosition) / 2 == self.recordSize else {
-            throw WmfReadError.corrupted
-        }
+        // Some writers pad the bitmap, so ignore anything after it.
+        _ = try dataStream.readRestOfRecord(startPosition: startPosition, recordSize: self.recordSize)
     }
 }

@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.6.40 SETLINECAP Record
 /// The SETLINECAP Record specifies the type of line-ending to use in subsequent graphics operations.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct SETLINECAP {
+public struct SETLINECAP: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

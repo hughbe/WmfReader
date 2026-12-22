@@ -9,7 +9,7 @@ import DataStream
 
 /// [MS-WMF] 2.2.2.22 SizeL Object
 /// The SizeL Object defines the x- and y-extents of a rectangle.
-public struct SizeL {
+public struct SizeL: Hashable, Sendable {
     public let cx: UInt32
     public let cy: UInt32
     

@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.2.2.19 RectL Object
 /// The RectL Object defines a rectangle.
 /// A rectangle defined with a RectL Object is filled up to— but not including—the right column and bottom row of pixels.
-public struct RectL {
+public struct RectL: Hashable, Sendable {
     public let left: Int32
     public let top: Int32
     public let right: Int32

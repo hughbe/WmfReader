@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.6.3 BEGIN_PATH Record
 /// The BEGIN_PATH Record opens a path.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct BEGIN_PATH {
+public struct BEGIN_PATH: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

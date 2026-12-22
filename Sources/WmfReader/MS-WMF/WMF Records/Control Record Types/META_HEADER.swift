@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.2.2 META_HEADER Record
 /// The META_HEADER Record is the first record in a standard (nonplaceable) WMF metafile
 /// See section 2.3.2 for the specification of similar records.
-public struct META_HEADER {
+public struct META_HEADER: Hashable, Sendable {
     public let type: MetafileType
     public let headerSize: UInt16
     public let version: MetafileVersion

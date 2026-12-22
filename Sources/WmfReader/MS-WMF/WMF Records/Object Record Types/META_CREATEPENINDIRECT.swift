@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.4.5 META_CREATEPENINDIRECT Record
 /// The META_CREATEPENINDIRECT Record creates a Pen Object (section 2.2.1.4).
 /// See section 2.3.4 for the specification of other Object Records.
-public struct META_CREATEPENINDIRECT {
+public struct META_CREATEPENINDIRECT: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let pen: Pen

@@ -12,7 +12,7 @@ import DataStream
 /// The mapping mode defines the unit of measure used to transform page-space units into device-space units, and also defines the orientation
 /// of the device's x and y axes.
 /// See section 2.3.5 for the specification of other State Record Types.
-public struct META_SETMAPMODE {
+public struct META_SETMAPMODE: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let mapMode: MapMode

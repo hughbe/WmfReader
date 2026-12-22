@@ -11,7 +11,7 @@ import DataStream
 /// The META_REALIZEPALETTE Record maps entries from the logical palette that is defined in the playback device context to
 /// the system palette.
 /// See section 2.3.5 for the specification of other State Record Types.
-public struct META_REALIZEPALETTE {
+public struct META_REALIZEPALETTE: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     

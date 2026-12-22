@@ -20,7 +20,7 @@
 ///  FEATURESETTING_PRIVATE_BEGIN = 0x00001000,
 ///  FEATURESETTING_PRIVATE_END = 0x00001FFF
 /// } PostScriptFeatureSetting;
-public enum PostScriptFeatureSetting: UInt32, DataStreamCreatable {
+public enum PostScriptFeatureSetting: UInt32, DataStreamCreatable, Sendable {
     /// FEATURESETTING_NUP: Specifies the n-up printing (page layout) setting.
     case nup = 0x00000000
     

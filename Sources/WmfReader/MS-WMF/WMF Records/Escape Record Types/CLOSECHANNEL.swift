@@ -11,7 +11,7 @@ import DataStream
 /// The CLOSECHANNEL Record notifies the printer driver that the current print job is ending. This is the same function as the
 /// ENDDOC Record (section 2.3.6.13). A CLOSECHANNEL MUST be preceded by an OPENCHANNEL Record (section 2.3.6.35).
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct CLOSECHANNEL {
+public struct CLOSECHANNEL: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

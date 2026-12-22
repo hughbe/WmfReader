@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.4.2 META_CREATEFONTINDIRECT Record
 /// The META_CREATEFONTINDIRECT Record creates a Font Object (section 2.2.1.2)
 /// See section 2.3.4 for the specification of other Object Records.
-public struct META_CREATEFONTINDIRECT {
+public struct META_CREATEFONTINDIRECT: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let font: Font

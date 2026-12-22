@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.6.24 GETSCALINGFACTOR Record
 /// The GETSCALINGFACTOR Record retrieves the scaling factors for the x-axis and the y-axis of a printer.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct GETSCALINGFACTOR {
+public struct GETSCALINGFACTOR: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

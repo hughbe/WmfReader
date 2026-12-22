@@ -13,7 +13,7 @@
 ///  LCS_PROFILE_LINKED = 0x4C494E4B,
 ///  LCS_PROFILE_EMBEDDED = 0x4D424544
 /// } LogicalColorSpaceV5;
-public enum LogicalColorSpaceV5: UInt32, DataStreamCreatable {
+public enum LogicalColorSpaceV5: UInt32, DataStreamCreatable, Sendable {
     /// LCS_PROFILE_LINKED: The value consists of the string "LINK" from the Windows character set (code page 1252). It indicates
     /// that the color profile MUST be linked with the DIB Object.
     case profileLinked = 0x4C494E4B

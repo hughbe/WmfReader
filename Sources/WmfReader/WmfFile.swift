@@ -31,7 +31,7 @@ import Foundation
 ///  The record function
 ///  Parameters, if any, for the record function
 /// All WMF metafiles are terminated by a META_EOF Record (section 2.3.2.1).
-public struct WmfFile {
+public struct WmfFile: Sendable {
     public let placeable: META_PLACEABLE?
     public let header: META_HEADER
     public let data: DataStream
@@ -74,7 +74,7 @@ public struct WmfFile {
         }
     }
     
-    public enum MetafileEnumerationStatus {
+    public enum MetafileEnumerationStatus: Hashable, Sendable {
         case `continue`
         case `break`
     }

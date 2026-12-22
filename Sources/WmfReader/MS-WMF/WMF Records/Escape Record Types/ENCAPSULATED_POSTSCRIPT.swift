@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.6.11 ENCAPSULATED_POSTSCRIPT Record
 /// The ENCAPSULATED_POSTSCRIPT Record sends arbitrary PostScript data directly to a printer driver.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct ENCAPSULATED_POSTSCRIPT {
+public struct ENCAPSULATED_POSTSCRIPT: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes
@@ -50,7 +50,7 @@ public struct ENCAPSULATED_POSTSCRIPT {
         
         /// Size (4 bytes): A 32-bit unsigned integer that specifies the total size, in bytes, of the Size, Version, Points, and Data fields.
         self.size = try dataStream.read(endianess: .littleEndian)
-        guard self.size >= 28 else {
+        guard self.size >= 32 else {
             throw WmfReadError.corrupted
         }
         
@@ -66,13 +66,15 @@ public struct ENCAPSULATED_POSTSCRIPT {
         ]
         
         /// Data (variable): The PostScript data.
-        let dataCount = Int(min(UInt32(self.byteCount), self.size - 28))
-        self.data = try dataStream.readBytes(count: dataCount)
-        
+        /// Size, Version and Points take the first 32 of the bytes that Size and ByteCount give.
         // <65> Section 2.3.6.11: Any bytes that exceed the ByteCount field are ignored by the client.
-        while (dataStream.position - startPosition) / 2  < self.recordSize {
-            let _: UInt16 = try dataStream.read(endianess: .littleEndian)
+        let rest = try dataStream.readRestOfRecord(startPosition: startPosition, recordSize: self.recordSize)
+        let dataCount = max(0, Int64(min(UInt32(self.byteCount), self.size)) - 32)
+        guard dataCount <= Int64(rest.count) else {
+            throw WmfReadError.corrupted
         }
+        
+        self.data = Array(rest.prefix(Int(dataCount)))
         
         guard (dataStream.position - startPosition) / 2 == self.recordSize else {
             throw WmfReadError.corrupted

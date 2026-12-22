@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.5.29 META_SETVIEWPORTORG Record
 /// The META_SETVIEWPORTORG Record defines the viewport origin in the playback device context.
 /// See section 2.3.5 for the specification of other State Record Types.
-public struct META_SETVIEWPORTORG {
+public struct META_SETVIEWPORTORG: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let y: Int16

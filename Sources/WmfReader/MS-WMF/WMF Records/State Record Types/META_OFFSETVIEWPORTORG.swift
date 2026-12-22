@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.5.6 META_OFFSETVIEWPORTORG Record
 /// The META_OFFSETVIEWPORTORG Record moves the viewport origin in the playback device context by specified horizontal and vertical offsets.
 /// See section 2.3.5 for the specification of other State Record Types.
-public struct META_OFFSETVIEWPORTORG {
+public struct META_OFFSETVIEWPORTORG: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let yOffset: Int16

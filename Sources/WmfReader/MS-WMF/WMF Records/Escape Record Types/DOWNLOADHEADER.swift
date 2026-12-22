@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.6.9 DOWNLOADHEADER Record
 /// The DOWNLOADHEADER Record instructs the driver to download all sets of PostScript procedures.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct DOWNLOADHEADER {
+public struct DOWNLOADHEADER: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

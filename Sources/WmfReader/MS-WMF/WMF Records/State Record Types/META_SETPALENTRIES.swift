@@ -11,7 +11,7 @@ import DataStream
 /// The META_SETPALENTRIES Record defines RGB color values in a range of entries in the logical palette that is defined in the
 /// playback device context.
 /// See section 2.3.5 for the specification of other State Record Types.
-public struct META_SETPALENTRIES {
+public struct META_SETPALENTRIES: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let palette: Palette

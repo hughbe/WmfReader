@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.4.3 META_CREATEPALETTE Record
 /// The META_CREATEPALETTE Record creates a Palette Object (section 2.2.1.3).
 /// See section 2.3.4 for the specification of other Object Records.
-public struct META_CREATEPALETTE {
+public struct META_CREATEPALETTE: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let palette: Palette
@@ -37,6 +37,9 @@ public struct META_CREATEPALETTE {
         /// Palette (variable): Palette Object data that defines the palette to create. The Start field in the Palette Object MUST be set
         /// to 0x0300.
         self.palette = try Palette(dataStream: &dataStream)
+        guard self.palette.start == 0x0300 else {
+            throw WmfReadError.corrupted
+        }
         
         guard (dataStream.position - startPosition) / 2 == self.recordSize else {
             throw WmfReadError.corrupted

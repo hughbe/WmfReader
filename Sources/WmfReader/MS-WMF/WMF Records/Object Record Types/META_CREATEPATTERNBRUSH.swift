@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.4.4 META_CREATEPATTERNBRUSH Record
 /// The META_CREATEPATTERNBRUSH Record creates a brush object with a pattern specified by a bitmap.<57>
 /// See section 2.3.4 for the specification of other Object Records.
-public struct META_CREATEPATTERNBRUSH {
+public struct META_CREATEPATTERNBRUSH: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let bitmap16: Bitmap16WithoutBits
@@ -50,7 +50,7 @@ public struct META_CREATEPATTERNBRUSH {
         /// The Width, BitsPixel, and Height values are specified in the Bitmap16 field of this record.
         /// The BrushStyle Enumeration (section 2.1.1.4) table value for the brush object created by this record MUST be BS_PATTERN.
         let count = (((Int(self.bitmap16.width) * Int(self.bitmap16.bitsPixel) + 15) >> 4) << 1) * Int(self.bitmap16.height)
-        self.pattern = try dataStream.readBytes(count: count)
+        self.pattern = try dataStream.readCheckedBytes(count: count)
         
         guard (dataStream.position - startPosition) / 2 == self.recordSize else {
             throw WmfReadError.corrupted
@@ -59,7 +59,7 @@ public struct META_CREATEPATTERNBRUSH {
 
     /// [MS-WMF] 2.2.2.1 Bitmap16 Object
     /// The Bitmap16 Object specifies information about the dimensions and color format of a bitmap.
-    public struct Bitmap16WithoutBits {
+    public struct Bitmap16WithoutBits: Hashable, Sendable {
         public let type: Int16
         public let width: Int16
         public let height: Int16

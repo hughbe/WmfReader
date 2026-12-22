@@ -11,7 +11,7 @@ import DataStream
 /// The GETEXTENDEDTEXTMETRICS Record gets the extended text metrics that are currently configured on the printer driver
 /// and applies them to the playback device context.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct GETEXTENDEDTEXTMETRICS {
+public struct GETEXTENDEDTEXTMETRICS: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

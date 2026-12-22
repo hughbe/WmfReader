@@ -15,7 +15,7 @@
 ///  COLORONCOLOR = 0x0003,
 ///  HALFTONE = 0x0004
 /// } StretchMode;
-public enum StretchMode: UInt16, DataStreamCreatable {
+public enum StretchMode: UInt16, DataStreamCreatable, Sendable {
     /// BLACKONWHITE: Performs a Boolean AND operation by using the color values for the eliminated and existing pixels. If the bitmap is a
     /// monochrome bitmap, this mode preserves black pixels at the expense of white pixels.<27>
     case blackOnWhite = 0x0001

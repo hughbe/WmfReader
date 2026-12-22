@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.6.42 SETMITERLIMIT Record
 /// The SETMITERLIMIT Record sets the limit for the length of miter joins to use in subsequent graphics operations.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct SETMITERLIMIT {
+public struct SETMITERLIMIT: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

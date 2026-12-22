@@ -11,7 +11,7 @@ import DataStream
 /// The META_ROUNDRECT Record paints a rectangle with rounded corners. The rectangle is outlined using the pen and filled using
 /// the brush, as defined in the playback device context.
 /// See section 2.3.3 for the specification of other Drawing Records.
-public struct META_ROUNDRECT {
+public struct META_ROUNDRECT: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let height: Int16

@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.3.13 META_PIE Record
 /// The META_PIE Record draws a pie-shaped wedge bounded by the intersection of an ellipse and two radials. The pie is outlined by
 /// using the pen and filled by using the brush that are defined in the playback device context.
-public struct META_PIE {
+public struct META_PIE: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let yRadial2: Int16

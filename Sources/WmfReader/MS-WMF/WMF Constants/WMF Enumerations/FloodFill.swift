@@ -12,7 +12,7 @@
 ///  FLOODFILLBORDER = 0x0000,
 ///  FLOODFILLSURFACE = 0x0001
 /// } FloodFill;
-public enum FloodFill: UInt16, DataStreamCreatable {
+public enum FloodFill: UInt16, DataStreamCreatable, Sendable {
     /// FLOODFILLBORDER: The fill area is bounded by the color specified by the Color member. This style is identical to the filling performed
     /// by the META_FLOODFILL Record (section 2.3.3.7).
     case border = 0x0000

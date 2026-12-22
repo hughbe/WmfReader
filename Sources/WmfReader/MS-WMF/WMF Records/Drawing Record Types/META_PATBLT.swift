@@ -11,7 +11,7 @@ import DataStream
 /// The META_PATBLT Record paints a specified rectangle using the brush that is defined in the playback device context. The brush
 /// color and the surface color or colors are combined using the specified raster operation.
 /// See section 2.3.3 for the specification of other Drawing Records.
-public struct META_PATBLT {
+public struct META_PATBLT: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let rasterOperation: UInt32

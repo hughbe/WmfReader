@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.5.22 META_SETROP2 Record
 /// The META_SETROP2 Record defines the foreground raster operation mix mode in the playback device context. The foreground mix mode is
 /// the mode for combining pens and interiors of filled objects with foreground colors on the output surface.
-public struct META_SETROP2 {
+public struct META_SETROP2: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let drawMode: BinaryRasterOperation

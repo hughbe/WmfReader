@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.6.15 EXTTEXTOUT Record
 /// The EXTTEXTOUT Record draws text using the currently selected font, background color, and text color.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct EXTTEXTOUT {
+public struct EXTTEXTOUT: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.2.2.11 LogColorSpace Object
 /// The LogColorSpace Object specifies a logical color space for the playback device context, which can be the name of a color profile
 /// in ASCII characters.
-public struct LogColorSpace {
+public struct LogColorSpace: Hashable, Sendable {
     public let signature: UInt32
     public let version: UInt32
     public let size: UInt32

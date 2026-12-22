@@ -11,7 +11,7 @@ import DataStream
 /// The NEXTBAND Record informs the printer that the application has finished writing to a band.
 /// Band information is no longer used.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct NEXTBAND {
+public struct NEXTBAND: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

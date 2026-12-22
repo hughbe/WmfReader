@@ -21,7 +21,7 @@
 ///  BS_DIBPATTERN8X8 = 0x0008,
 ///  BS_MONOPATTERN = 0x0009
 /// } BrushStyle;
-public enum BrushStyle: UInt16, DataStreamCreatable {
+public enum BrushStyle: UInt16, DataStreamCreatable, Sendable {
     /// BS_SOLID: A brush that paints a single, constant color, either solid or dithered.
     case solid = 0x0000
     

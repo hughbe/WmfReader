@@ -18,7 +18,7 @@ import Foundation
 /// following Boolean expression is TRUE, a source DIB is not specified in the record.
 /// RecordSize == ((RecordFunction >> 8) + 3)
 /// See section 2.3.1 for the specification of additional bitmap records.
-public struct META_DIBBITBLT {
+public struct META_DIBBITBLT: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let rasterOperation: UInt32
@@ -94,8 +94,7 @@ public struct META_DIBBITBLT {
         /// Target (variable): A variable-sized DeviceIndependentBitmap Object (section 2.2.2.9) that defines image content. This object
         /// MUST be specified, even if the raster operation does not require a source.
         if !noTarget {
-            let remainingCount = (Int(self.recordSize) - (dataStream.position - startPosition) / 2) * 2
-            self.target = try dataStream.readBytes(count: remainingCount)
+            self.target = try dataStream.readRestOfRecord(startPosition: startPosition, recordSize: self.recordSize)
         } else {
             self.target = nil
         }

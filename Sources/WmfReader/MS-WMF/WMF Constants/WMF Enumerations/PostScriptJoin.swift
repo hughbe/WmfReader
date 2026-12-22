@@ -14,7 +14,7 @@
 ///  PostScriptRoundJoin = 1,
 ///  PostScriptBevelJoin = 2
 /// } PostScriptJoin;
-public enum PostScriptJoin: Int32, DataStreamCreatable {
+public enum PostScriptJoin: Int32, DataStreamCreatable, Sendable {
     /// PostScriptNotSet: Specifies that the line-joining style has not been set and that a default style can be used.<26>
     case notSet = -2
     

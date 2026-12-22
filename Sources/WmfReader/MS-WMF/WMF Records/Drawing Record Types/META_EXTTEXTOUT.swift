@@ -11,7 +11,7 @@ import Foundation
 /// [MS-WMF] 2.3.3.5 META_EXTTEXTOUT Record
 /// The META_EXTTEXTOUT Record outputs text by using the font, background color, and text color that are defined in the playback device
 /// context. Optionally, dimensions can be provided for clipping, opaquing, or both.
-public struct META_EXTTEXTOUT {
+public struct META_EXTTEXTOUT: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let y: Int16
@@ -20,6 +20,7 @@ public struct META_EXTTEXTOUT {
     public let fwOpts: ExtTextOutOptions
     public let rectangle: Rect?
     public let string: String
+    public let stringBytes: [UInt8]
     public let dx: [Int16]?
     
     public init(dataStream: inout DataStream) throws {
@@ -47,8 +48,8 @@ public struct META_EXTTEXTOUT {
         
         /// StringLength (2 bytes): A 16-bit signed integer that defines the length of the string.
         self.stringLength = try dataStream.read(endianess: .littleEndian)
-        let minExpectedSize = 7 + Int(ceil(Double(stringLength) / 2))
-        guard self.recordSize >= minExpectedSize else {
+        let minExpectedSize = 7 + (Int(self.stringLength) + 1) / 2
+        guard self.stringLength >= 0 && self.recordSize >= minExpectedSize else {
             throw WmfReadError.corrupted
         }
         
@@ -96,11 +97,10 @@ public struct META_EXTTEXTOUT {
         /// THAI_CHARSET 874
         /// VIETNAMESE_CHARSET 1258
         /// SYMBOL_CHARSET 42
-        self.string = try dataStream.readString(count: Int(stringLength), encoding: .ascii) ?? ""
-        
-        if self.stringLength % 2 != 0 {
-            let _: UInt8 = try dataStream.read()
-        }
+        /// Decoding the string needs the character set of the font selected at this point, which this record doesn't have. `stringBytes`
+        /// keeps the bytes as they are in the file, and `string` has them decoded as ISO 8859-1.
+        self.stringBytes = try dataStream.readPaddedBytes(count: Int(self.stringLength))
+        self.string = String(latin1: self.stringBytes)
         
         if self.recordSize == expectedSize {
             self.dx = nil
@@ -119,9 +119,12 @@ public struct META_EXTTEXTOUT {
         /// Dx (variable): An optional array of 16-bit signed integers that indicate the distance between origins of adjacent character cells.
         /// For example, Dx[i] logical units separate the origins of character cell i and character cell i + 1. If this field is present, there
         /// MUST be the same number of values as there are characters in the string.
+        /// With ETO_PDY there are two values for each character: the horizontal distance, then the vertical one.
+        let hasVerticalDistances = fwOpts.contains(.pdy) && self.recordSize >= expectedSize + 2 * Int(self.stringLength)
+        let dxCount = Int(self.stringLength) * (hasVerticalDistances ? 2 : 1)
         var dx: [Int16] = []
-        dx.reserveCapacity(Int(self.stringLength))
-        for _ in 0..<self.stringLength {
+        dx.reserveCapacity(dxCount)
+        for _ in 0..<dxCount {
             dx.append(try dataStream.read(endianess: .littleEndian))
         }
         

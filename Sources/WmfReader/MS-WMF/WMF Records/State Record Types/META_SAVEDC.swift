@@ -11,7 +11,7 @@ import DataStream
 /// The META_SAVEDC Record saves the playback device context for later retrieval.
 /// See section 3.1.5 for a description of the state defined by the playback device context.
 /// See section 2.3.5 for the specification of other State Record Types.
-public struct META_SAVEDC {
+public struct META_SAVEDC: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     

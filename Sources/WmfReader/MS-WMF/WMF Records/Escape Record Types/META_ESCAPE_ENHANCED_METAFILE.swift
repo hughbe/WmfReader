@@ -11,7 +11,7 @@ import DataStream
 /// The META_ESCAPE_ENHANCED_METAFILE Record is used to embed an EMF metafile within a WMF metafile. The EMF metafile
 /// is broken up into sections, each represented by one META_ESCAPE_ENHANCED_METAFILE.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct META_ESCAPE_ENHANCED_METAFILE {
+public struct META_ESCAPE_ENHANCED_METAFILE: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes
@@ -108,16 +108,16 @@ public struct META_ESCAPE_ENHANCED_METAFILE {
         /// EnhancedMetafileDataSize (4 bytes): A 32-bit unsigned integer that specifies the total size of the EMF stream embedded
         /// in this sequence of META_ESCAPE_ENHANCED_METAFILE records.
         self.enhancedMetafileDataSize = try dataStream.read(endianess: .littleEndian)
-        guard self.byteCount == 34 + self.enhancedMetafileDataSize else {
+        guard self.byteCount == 34 + self.currentRecordSize else {
             throw WmfReadError.corrupted
         }
-        guard self.recordSize == 22 + self.enhancedMetafileDataSize / 2 else {
+        guard self.recordSize == 5 + self.byteCount.wordCount else {
             throw WmfReadError.corrupted
         }
 
         /// EnhancedMetafileData (variable): A segment of an EMF file. The bytes in consecutive
         /// META_ESCAPE_ENHANCED_METAFILE records MUST be concatenated to represent the entire embedded EMF file.
-        self.enhancedMetafileData = try dataStream.readBytes(count: Int(self.enhancedMetafileDataSize))
+        self.enhancedMetafileData = try dataStream.readPaddedBytes(count: Int(self.currentRecordSize))
         
         guard (dataStream.position - startPosition) / 2 == self.recordSize else {
             throw WmfReadError.corrupted

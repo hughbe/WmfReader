@@ -19,7 +19,7 @@ import Foundation
 /// If the image format is JPEG or PNG, the ColorUsage field in this record MUST be set to DIB_RGB_COLORS, and the RasterOperation
 /// field MUST be set to SRCCOPY.
 /// See section 2.3.1 for the specification of additional bitmap records.
-public struct META_STRETCHDIB {
+public struct META_STRETCHDIB: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let rasterOperation: UInt32
@@ -87,8 +87,7 @@ public struct META_STRETCHDIB {
         self.xDst = try dataStream.read(endianess: .littleEndian)
         
         /// DIB (variable): A variable-sized DeviceIndependentBitmap Object (section 2.2.2.9) that is the source of the color data.
-        let remainingCount = (Int(self.recordSize) - (dataStream.position - startPosition) / 2) * 2
-        self.dib = try dataStream.readBytes(count: remainingCount)
+        self.dib = try dataStream.readRestOfRecord(startPosition: startPosition, recordSize: self.recordSize)
 
         guard (dataStream.position - startPosition) / 2 == self.recordSize else {
             throw WmfReadError.corrupted

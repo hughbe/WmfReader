@@ -14,7 +14,7 @@
 ///  DIB_PAL_INDICES = 0x0002
 /// } ColorUsage;
 /// A DIB is specified by a DeviceIndependentBitmap Object (section 2.2.2.9).
-public enum ColorUsage: UInt16, DataStreamCreatable {
+public enum ColorUsage: UInt16, DataStreamCreatable, Sendable {
     /// DIB_RGB_COLORS: The color table contains RGB values specified by RGBQuad Objects (section 2.2.2.20).
     case rgbColors = 0x0000
     

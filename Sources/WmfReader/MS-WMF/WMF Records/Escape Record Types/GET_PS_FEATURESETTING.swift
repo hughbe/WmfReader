@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.6.23 GET_PS_FEATURESETTING Record
 /// The GET_PS_FEATURESETTING Record is used to query the driver concerning PostScript features.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct GET_PS_FEATURESETTING {
+public struct GET_PS_FEATURESETTING: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

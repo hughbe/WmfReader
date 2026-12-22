@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.3.2 META_CHORD Record
 /// The META_CHORD Record draws a chord, which is defined by a region bounded by the intersection of an ellipse with a line segment.
 /// The chord is outlined using the pen and filled using the brush that are defined in the playback device context.
-public struct META_CHORD {
+public struct META_CHORD: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let yRadial2: Int16

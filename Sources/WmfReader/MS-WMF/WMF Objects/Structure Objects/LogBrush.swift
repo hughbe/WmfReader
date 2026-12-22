@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.2.2.10 LogBrush Object
 /// The LogBrush Object defines the style, color, and pattern of a brush. This object is used only in the META_CREATEBRUSHINDIRECT Record
 /// (section 2.3.4.1) to create a Brush Object (section 2.2.1.1).
-public struct LogBrush {
+public struct LogBrush: Hashable, Sendable {
     public let brushStyle: BrushStyle
     public let colorRef: ColorRef
     public let brushHatch: UInt16

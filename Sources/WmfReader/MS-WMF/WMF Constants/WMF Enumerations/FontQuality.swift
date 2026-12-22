@@ -16,7 +16,7 @@
 ///  ANTIALIASED_QUALITY = 0x04,
 ///  CLEARTYPE_QUALITY = 0x05
 /// } FontQuality;
-public enum FontQuality: UInt8, DataStreamCreatable {
+public enum FontQuality: UInt8, DataStreamCreatable, Sendable {
     /// DEFAULT_QUALITY: Specifies that the character quality of the font does not matter, so DRAFT_QUALITY can be used.
     case `default` = 0x00
     

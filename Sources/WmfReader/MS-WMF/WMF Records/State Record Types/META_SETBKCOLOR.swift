@@ -11,7 +11,7 @@ import DataStream
 /// The META_SETBKCOLOR Record sets the background color in the playback device context to a specified color, or to the nearest
 /// physical color if the device cannot represent the specified color.
 /// See section 2.3.5 for the specification of other State Record Types.
-public struct META_SETBKCOLOR {
+public struct META_SETBKCOLOR: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let colorRef: ColorRef

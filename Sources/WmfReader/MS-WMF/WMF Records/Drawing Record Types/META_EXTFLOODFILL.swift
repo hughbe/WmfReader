@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.3.4 META_EXTFLOODFILL Record
 /// The META_EXTFLOODFILL Record fills an area with the brush that is defined in the playback device context.
 /// See section 2.3.3 for the specification of other Drawing Records.
-public struct META_EXTFLOODFILL {
+public struct META_EXTFLOODFILL: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let mode: FloodFill

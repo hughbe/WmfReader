@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.6.12 END_PATH Record
 /// The END_PATH Record specifies the end of a path.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct END_PATH {
+public struct END_PATH: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

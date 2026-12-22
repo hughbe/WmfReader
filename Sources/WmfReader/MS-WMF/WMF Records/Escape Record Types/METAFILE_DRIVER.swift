@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.6.26 METAFILE_DRIVER Record
 /// The METAFILE_DRIVER Record queries the printer driver about its support for metafiles on the output device.
 /// See section 2.3.6 for the specification of other Escape Record Types.
-public struct METAFILE_DRIVER {
+public struct METAFILE_DRIVER: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let escapeFunction: MetafileEscapes

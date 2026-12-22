@@ -21,7 +21,7 @@
 ///  OUT_SCREEN_OUTLINE_PRECIS = 0x00000009,
 ///  OUT_PS_ONLY_PRECIS = 0x0000000A
 /// } OutPrecision;
-public enum OutPrecision: UInt8, DataStreamCreatable {
+public enum OutPrecision: UInt8, DataStreamCreatable, Sendable {
     /// OUT_DEFAULT_PRECIS: A value that specifies default behavior.
     case defaultPrecis = 0x00000000
     

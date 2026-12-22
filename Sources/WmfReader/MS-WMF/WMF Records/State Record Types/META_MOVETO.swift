@@ -10,7 +10,7 @@ import DataStream
 /// [MS-WMF] 2.3.5.4 META_MOVETO Record
 /// The META_MOVETO Record sets the output position in the playback device context to a specified point.
 /// See section 2.3.5 for the specification of other State Record Types.
-public struct META_MOVETO {
+public struct META_MOVETO: Hashable, Sendable {
     public let recordSize: UInt32
     public let recordFunction: UInt16
     public let x: Int16
